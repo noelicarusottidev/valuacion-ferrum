@@ -65,6 +65,15 @@ body{
 #escena[data-dir="-1"] .filmina.sale{transform:translateX(48px)}
 #escena.sin-anim .filmina{transition:none}
 
+/* Detalle de fondo: la onda de la portada, espejada, en la esquina de arriba a la derecha.
+   No va en la portada ni en las aperturas; "sin-onda" la saca de una filmina puntual. */
+.filmina:not(.portada):not(.apertura):not(.sin-onda)::before{
+  content:"";position:absolute;right:0;top:0;width:292px;height:258px;z-index:-1;pointer-events:none;
+  background:var(--portada) left top/1306px 734px no-repeat;transform:scaleX(-1);opacity:.7;
+  -webkit-mask-image:radial-gradient(circle at 0 0,#000 0,#000 170px,transparent 250px);
+  mask-image:radial-gradient(circle at 0 0,#000 0,#000 170px,transparent 250px);
+}
+
 /* Encabezado: la raya naranja de la portada y el título con la conclusión */
 .raya{display:block;width:88px;height:6px;border-radius:3px;background:var(--naranja)}
 .filmina > header{max-width:1600px}
