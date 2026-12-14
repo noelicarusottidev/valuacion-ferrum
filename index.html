@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="675">
 <meta property="og:image:alt" content="Portada: Ferrum S.A., valuación de las acciones, Grupo 5">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Filminas de una exposición universitaria sobre la valuación de las acciones de Ferrum S.A.: la empresa, análisis FODA, análisis financiero y escenarios, proyección y valuación. Presentación de 55 diapositivas en 16:9 que se pasa con las flechas, un clic o deslizando; algunas tienen botones para cambiar de escenario. Fondo crema, azul marino y naranja, cifras grandes y gráficos de barras y líneas.">
+<meta name="claude:search" content="Filminas de una exposición universitaria sobre la valuación de las acciones de Ferrum S.A.: la empresa, análisis FODA, análisis financiero y escenarios, proyección y valuación. Presentación de 56 diapositivas en 16:9 que se pasa con las flechas, un clic o deslizando; algunas tienen botones para cambiar de escenario. Fondo crema, azul marino y naranja, cifras grandes y gráficos de barras y líneas.">
 <style>
 @font-face{
   font-family:"Montserrat";
@@ -433,10 +433,22 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 .duo{display:flex;gap:90px}
 .duo > div{flex:1;border-top:10px solid var(--c);padding-top:26px}
 .duo p{font-size:36px;font-weight:500;color:var(--tinta2)}
-.duo .num{font-size:270px;margin-top:22px}
+.duo .num{margin-top:22px}
 .duo .num .mon{font-size:.42em;font-weight:700;letter-spacing:0;margin-right:.12em;vertical-align:.5em}
 .duo .sub{font-size:36px;font-weight:600;color:var(--marino);margin-top:22px}
 .cfila .bar.min{min-width:8px}
+.duo .num .hasta{font-size:.34em;font-weight:600;letter-spacing:0;color:var(--tinta2);margin:0 .32em;vertical-align:.3em}
+.duo .num{font-size:220px}
+.causa.abajo{font-size:38px;margin-top:34px}
+/* Conclusión en tres renglones */
+.defi{flex:1;display:flex;flex-direction:column;justify-content:space-between;margin-top:-10px}
+.defi div{display:flex;align-items:baseline;gap:40px;border-top:3px solid var(--linea);padding:34px 0 10px}
+.defi dt{flex:none;width:330px;font-size:44px;font-weight:800;color:var(--naranja)}
+.defi dd{font-size:60px;line-height:1.15;font-weight:700}
+/* Frase final */
+.apertura.fin .raya{margin:0 0 44px}
+.lema{font-size:104px;line-height:1.08;font-weight:800;letter-spacing:-.03em;max-width:1500px;text-wrap:balance}
+.gracias{font-size:54px;font-weight:600;color:var(--tinta2);margin-top:64px}
 .pila.ancha .num .u.pal{font-size:.3em}
 /* Barras por escenario con una opción "ponderado" */
 .escg[data-sel="0"] .esc-btn:not([data-e="0"]){opacity:.45}
@@ -1348,16 +1360,16 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 
 <!-- 50 · Valor y precio -->
 <section class="filmina" data-quien="Noelí Carusotti">
-  <header><span class="raya"></span><h2>La acción vale cero y cotiza a $ 16,10</h2></header>
+  <header><span class="raya"></span><h2>El valor estimado es menor que el precio de mercado</h2></header>
   <div class="cuerpo">
     <div class="duo">
       <div class="a" style="--c:var(--marino)"><p>Valor estimado</p>
-        <div class="num"><span class="mon">$</span>0</div>
-        <p class="sub">La cuenta da −3,66</p></div>
+        <div class="num"><span class="mon">$</span>0<span class="hasta">a</span>7,44</div>
+        <p class="sub">Proyección: la cuenta da −3,66</p></div>
       <div class="a" data-paso="1" style="--c:var(--naranja)"><p>Precio de mercado al 09/12/2026</p>
         <div class="num"><span class="mon">$</span><span class="cuenta" data-hasta="16.1" data-dec="2">16,10</span></div></div>
     </div>
-    <p class="frase a" data-paso="2">Valor menor que precio: la conclusión es no comprar</p>
+    <p class="frase a" data-paso="2">Con el criterio de la guía: no comprar</p>
   </div>
 </section>
 
@@ -1419,23 +1431,32 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   <header><span class="raya"></span><h2>El precio de mercado supone un margen operativo de 39%</h2>
     <p class="bajada">Margen operativo sobre ventas, escenario 1</p></header>
   <div class="cuerpo">
-    <div class="escg" data-fijo="1" data-cfg='{"x":["Proyectado en 2031","Mejor año: 2022","Necesario"],"dec":1,"suf":"%","esc":8.6,"base":400,"alto":452,"ancho":345,"barra":200,"heroe":2,"sinmuestra":true,
+    <div class="escg" data-fijo="1" data-cfg='{"x":["Proyectado en 2031","Mejor año: 2022","Necesario"],"dec":1,"suf":"%","esc":7.3,"base":342,"alto":394,"ancho":345,"barra":200,"heroe":2,"sinmuestra":true,
       "cb":["#0A2A5E","#8E99AE","#CB5A29"],"ley":"margen necesario desde 2031",
       "bot":[["Riesgo país de diciembre","911"],["Riesgo país de junio","426"]],
       "s":[[1.08201851401485,24.8,38.9671602600515],[1.08201851401485,24.8,24.0]]}'></div>
+    <p class="causa abajo a" data-paso="1">Dos accionistas tienen el 89% y no hay dividendos</p>
   </div>
 </section>
 
-<!-- 55 · Cierre -->
+<!-- 55 · Conclusión de todo el trabajo -->
 <section class="filmina" data-quien="Noelí Carusotti">
-  <header><span class="raya"></span><h2>Con estos flujos, la acción vale menos que su precio</h2></header>
-  <div class="cuerpo cierre">
-    <p class="tesis a">Dos accionistas tienen el 89% y no hay dividendos: el minoritario no dispone de los activos</p>
-    <div>
-      <p class="leyenda a" data-paso="1">El dato a seguir</p>
-      <p class="clave a" data-paso="1" style="--d:.2s;font-size:132px">Precio real de venta</p>
-    </div>
+  <header><span class="raya"></span><h2>En definitiva, Ferrum vale hoy menos que su precio de mercado</h2></header>
+  <div class="cuerpo">
+    <dl class="defi">
+      <div class="a"><dt>Hoy</dt><dd>Marca líder, pero sin generar fondos</dd></div>
+      <div class="a" data-paso="1"><dt>El desafío</dt><dd>Recuperar el precio y bajar costos fijos</dd></div>
+      <div class="a" data-paso="2"><dt>Por eso</dt><dd>Valor estimado menor que el precio</dd></div>
+    </dl>
   </div>
+</section>
+
+<!-- 56 · Frase de cierre y agradecimiento -->
+<section class="filmina apertura fin" data-pie="no">
+  <div class="onda"></div>
+  <span class="raya a"></span>
+  <p class="lema a" style="--d:.15s">Una empresa no vale por lo que tiene, sino por lo que genera</p>
+  <p class="gracias a" data-paso="2">Muchas gracias</p>
 </section>
 
 <footer id="pie"><span id="quien"></span><span id="numero"></span></footer>
