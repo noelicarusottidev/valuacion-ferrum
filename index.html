@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="675">
 <meta property="og:image:alt" content="Portada: Ferrum S.A., valuación de las acciones, Grupo 5">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Filminas de una exposición universitaria sobre la valuación de las acciones de Ferrum S.A.: la empresa, análisis FODA, análisis financiero y escenarios, y proyección. Presentación de 45 diapositivas en 16:9 que se pasa con las flechas, un clic o deslizando; algunas tienen botones para cambiar de escenario. Fondo crema, azul marino y naranja, cifras grandes y gráficos de barras y líneas.">
+<meta name="claude:search" content="Filminas de una exposición universitaria sobre la valuación de las acciones de Ferrum S.A.: la empresa, análisis FODA, análisis financiero y escenarios, proyección y valuación. Presentación de 55 diapositivas en 16:9 que se pasa con las flechas, un clic o deslizando; algunas tienen botones para cambiar de escenario. Fondo crema, azul marino y naranja, cifras grandes y gráficos de barras y líneas.">
 <style>
 @font-face{
   font-family:"Montserrat";
@@ -406,6 +406,77 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 .barras.sincat .bbase{bottom:7px}
 .leg i{display:inline-block;width:22px;height:22px;border-radius:5px;margin:0 12px 0 26px;vertical-align:-1px}
 .leg i:first-child{margin-left:0}
+
+/* ---------- Parte de Noe ---------- */
+/* Cuenta con cajas: flujos + valor residual = valor de la empresa */
+.cuerpo.cuenta2{justify-content:center;gap:56px;padding-top:30px}
+.ecu{display:flex;align-items:center;justify-content:flex-start}
+.caja{flex:none;width:470px;height:190px;border:3px solid var(--marino);border-radius:16px;background:var(--blanco);
+  display:flex;flex-direction:column;justify-content:center;padding:0 34px}
+.caja b{font-size:44px;line-height:1.12;font-weight:700}
+.caja span{font-size:32px;font-weight:500;color:var(--tinta2);margin-top:8px}
+.caja.llena{background:var(--marino);color:#fff}
+.caja.final{background:var(--naranja);border-color:var(--naranja);color:#fff}
+.caja.resta{border-color:var(--naranja)}
+.op{flex:none;width:110px;text-align:center;font-size:96px;line-height:1;font-weight:700;color:var(--tinta2)}
+/* Cuenta con números grandes */
+.ecu.nums{align-items:flex-start;justify-content:space-between}
+.term .num{font-size:210px}
+.term .leyenda{font-size:36px;margin-top:22px;max-width:470px}
+.ecu.nums .op{font-size:150px;line-height:180px;width:120px}
+.term.fin .num{color:var(--naranja)}
+.causa{font-size:44px;line-height:1.2;font-weight:600;color:var(--tinta2)}
+.causa b{color:var(--naranja);font-weight:800;margin-right:18px}
+/* Tres partes de una tasa, cada etiqueta sobre su tramo */
+.prop.tres .etq b{font-size:60px}
+/* Valor contra precio */
+.duo{display:flex;gap:90px}
+.duo > div{flex:1;border-top:10px solid var(--c);padding-top:26px}
+.duo p{font-size:36px;font-weight:500;color:var(--tinta2)}
+.duo .num{font-size:270px;margin-top:22px}
+.duo .num .mon{font-size:.42em;font-weight:700;letter-spacing:0;margin-right:.12em;vertical-align:.5em}
+.duo .sub{font-size:36px;font-weight:600;color:var(--marino);margin-top:22px}
+.cfila .bar.min{min-width:8px}
+.pila.ancha .num .u.pal{font-size:.3em}
+/* Barras por escenario con una opción "ponderado" */
+.escg[data-sel="0"] .esc-btn:not([data-e="0"]){opacity:.45}
+.escg[data-sel="0"] .esc-btn[data-e="0"]{border-color:var(--marino)}
+.elado.cuatro .num{font-size:140px}
+.elado.cuatro .leyenda{margin:10px 0 16px}
+.elado.cuatro .esc-btn{padding:14px 24px}
+/* Sensibilidad: un caso por botón */
+.sens{display:flex;align-items:flex-end;gap:64px;margin-top:auto}
+.sens .sb{position:absolute;display:block;border-radius:8px 8px 0 0;background:var(--marino);transition:transform .7s var(--suave) var(--d,0s),opacity .3s}
+.sens .sb.neg{border-radius:0 0 8px 8px;background:var(--rojo);transform-origin:center top}
+.sens .sval{position:absolute;text-align:center;white-space:nowrap;font-size:40px;line-height:44px;font-weight:700;
+  transition:opacity .5s var(--suave) var(--d,0s),transform .5s var(--suave) var(--d,0s)}
+.sens .slado{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;padding-bottom:4px}
+.sens .esc-btn{padding:15px 24px}
+.sens .esc-btn b{font-size:36px}
+.sens[data-sel="1"] .sb:not(.s1){opacity:.16}
+.sens[data-sel="1"] .sval:not(.s1).on{opacity:.25}
+.sens[data-sel="1"] .esc-btn:not([data-e="1"]){opacity:.45}
+.sens[data-sel="1"] .esc-btn[data-e="1"]{border-color:var(--marino)}
+.sens[data-sel="2"] .sb:not(.s2){opacity:.16}
+.sens[data-sel="2"] .sval:not(.s2).on{opacity:.25}
+.sens[data-sel="2"] .esc-btn:not([data-e="2"]){opacity:.45}
+.sens[data-sel="2"] .esc-btn[data-e="2"]{border-color:var(--marino)}
+.sens[data-sel="3"] .sb:not(.s3){opacity:.16}
+.sens[data-sel="3"] .sval:not(.s3).on{opacity:.25}
+.sens[data-sel="3"] .esc-btn:not([data-e="3"]){opacity:.45}
+.sens[data-sel="3"] .esc-btn[data-e="3"]{border-color:var(--marino)}
+.sens[data-sel="4"] .sb:not(.s4){opacity:.16}
+.sens[data-sel="4"] .sval:not(.s4).on{opacity:.25}
+.sens[data-sel="4"] .esc-btn:not([data-e="4"]){opacity:.45}
+.sens[data-sel="4"] .esc-btn[data-e="4"]{border-color:var(--marino)}
+.sens[data-sel="5"] .sb:not(.s5){opacity:.16}
+.sens[data-sel="5"] .sval:not(.s5).on{opacity:.25}
+.sens[data-sel="5"] .esc-btn:not([data-e="5"]){opacity:.45}
+.sens[data-sel="5"] .esc-btn[data-e="5"]{border-color:var(--marino)}
+.sens[data-sel="6"] .sb:not(.s6){opacity:.16}
+.sens[data-sel="6"] .sval:not(.s6).on{opacity:.25}
+.sens[data-sel="6"] .esc-btn:not([data-e="6"]){opacity:.45}
+.sens[data-sel="6"] .esc-btn[data-e="6"]{border-color:var(--marino)}
 
 @media (prefers-reduced-motion:reduce){
   .filmina,.a,.gx,.gy,.traza,.punta,.mueve{transition-duration:.01s!important;transition-delay:0s!important}
@@ -1200,6 +1271,173 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </ol>
 </section>
 
+
+<!-- 46 · Cómo se calcula -->
+<section class="filmina" data-quien="Noelí Carusotti">
+  <header><span class="raya"></span><h2>El valor de la acción sale de los flujos, menos la deuda</h2></header>
+  <div class="cuerpo cuenta2">
+    <div class="ecu">
+      <div class="caja a"><b>Flujos de 2027 a 2031</b><span>descontados</span></div>
+      <span class="op a" style="--d:.2s">+</span>
+      <div class="caja a" style="--d:.3s"><b>Valor residual</b><span>de 2031 en adelante</span></div>
+      <span class="op a" style="--d:.5s">=</span>
+      <div class="caja llena a" style="--d:.6s"><b>Valor de la empresa</b></div>
+    </div>
+    <div class="ecu" data-paso="2">
+      <div class="caja llena a"><b>Valor de la empresa</b></div>
+      <span class="op a" style="--d:.2s">−</span>
+      <div class="caja resta a" style="--d:.3s"><b>Deuda financiera neta</b></div>
+      <span class="op a" style="--d:.5s">=</span>
+      <div class="caja final a" style="--d:.6s"><b>Valor de los accionistas</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 47 · Rendimiento que pide el accionista -->
+<section class="filmina" data-quien="Noelí Carusotti">
+  <header><span class="raya"></span><h2>El accionista pide 18,7% en dólares, y casi la mitad es riesgo país</h2></header>
+  <div class="cuerpo">
+    <div class="heroe">
+      <div class="num a"><span class="cuenta" data-hasta="18.74" data-dec="1">18,7</span><span class="u">%</span></div>
+      <p class="leyenda a" style="--d:.2s">rendimiento que pide el accionista, en dólares</p>
+    </div>
+    <div class="tira prop tres" data-paso="1">
+      <div class="tira-etq">
+        <div class="etq a" style="flex:5.01"><span><i style="background:var(--marino)"></i>Tasa libre de riesgo</span><b>5,0%</b></div>
+        <div class="etq a" style="flex:4.62;--d:.2s"><span><i style="background:var(--azul)"></i>Prima de mercado</span><b>4,6%</b></div>
+        <div class="etq a" style="flex:9.11;--d:.4s"><span><i style="background:var(--naranja)"></i>Riesgo país</span><b>9,1%</b></div>
+      </div>
+      <div class="pista">
+        <i class="gx" style="flex:5.01;background:var(--marino)"></i>
+        <i class="gx" style="flex:4.62;background:var(--azul);--d:.2s"></i>
+        <i class="gx" style="flex:9.11;background:var(--naranja);--d:.4s"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 48 · Tasa de descuento en pesos -->
+<section class="filmina" data-quien="Noelí Carusotti">
+  <header><span class="raya"></span><h2>Un peso de 2031 vale hoy 24 centavos</h2></header>
+  <div class="cuerpo dos">
+    <div class="pila ancha">
+      <div class="heroe" data-paso="2">
+        <div class="num a"><span class="cuenta" data-hasta="24">24</span><span class="u pal">centavos</span></div>
+        <p class="leyenda a" style="--d:.2s">vale hoy un peso de 2031, escenario 1</p>
+      </div>
+      <p class="dato a" data-paso="1"><span>Tasa sin inflación</span><b>cerca de 16%</b></p>
+    </div>
+    <div class="grafico">
+      <p class="gtit a" style="--d:.1s">Tasa de descuento en pesos, escenario 1</p>
+      <div class="barras" style="--ancho:124px;--sep:44px" data-alto="330" data-dec="1" data-suf="%"
+           data-serie='[["2027",42.6891472461048],["2028",38.4725190796785],["2029",30.3407925431424],["2030",26.8245075306952],["2031",26.0874251744309]]'></div>
+    </div>
+  </div>
+</section>
+
+<!-- 49 · Valor de la empresa y deuda -->
+<section class="filmina" data-quien="Noelí Carusotti">
+  <header><span class="raya"></span><h2>El negocio vale menos que lo que debe</h2>
+    <p class="bajada">Millones de $. La deuda incluye el plan de facilidades</p></header>
+  <div class="cuerpo">
+    <div class="escg" data-fijo="1" data-cfg='{"x":["Valor de la empresa","Deuda financiera neta"],"dec":0,"suf":"","esc":0.0172,"base":392,"alto":516,"ancho":400,"barra":210,"heroe":0,"cero":true,"gris":[1],"ley":"valor de la empresa",
+      "bot":[["Ponderado",""],["Escenario 1","45%"],["Escenario 2","30%"],["Escenario 3","25%"]],
+      "s":[[664.680356654957,18798.1],[-3124.17949977639,18798.1],[368.567717873667,18798.1],[7839.96326476894,18798.1]]}'></div>
+  </div>
+</section>
+
+<!-- 50 · Valor y precio -->
+<section class="filmina" data-quien="Noelí Carusotti">
+  <header><span class="raya"></span><h2>La acción vale cero y cotiza a $ 16,10</h2></header>
+  <div class="cuerpo">
+    <div class="duo">
+      <div class="a" style="--c:var(--marino)"><p>Valor estimado</p>
+        <div class="num"><span class="mon">$</span>0</div>
+        <p class="sub">La cuenta da −3,66</p></div>
+      <div class="a" data-paso="1" style="--c:var(--naranja)"><p>Precio de mercado al 09/12/2026</p>
+        <div class="num"><span class="mon">$</span><span class="cuenta" data-hasta="16.1" data-dec="2">16,10</span></div></div>
+    </div>
+    <p class="frase a" data-paso="2">Valor menor que precio: la conclusión es no comprar</p>
+  </div>
+</section>
+
+<!-- 51 · Balance contra flujos -->
+<section class="filmina" data-quien="Noelí Carusotti">
+  <header><span class="raya"></span><h2>El balance muestra lo invertido; los flujos, lo que genera</h2></header>
+  <div class="cuerpo dos">
+    <div class="pila ancha" data-paso="1">
+      <div class="heroe">
+        <div class="num a"><span class="cuenta" data-hasta="664.680356654957">665</span></div>
+        <p class="leyenda a" style="--d:.2s">millones: valor de la empresa por sus flujos</p>
+      </div>
+    </div>
+    <div class="comp">
+      <div class="cfila a" style="--c:var(--marino)">
+        <div class="cab"><span><i></i>Activo del balance</span><b>259.497</b></div>
+        <i class="bar gx" style="width:100%;--d:.1s"></i>
+      </div>
+      <div class="cfila a" data-paso="1" style="--c:var(--naranja)">
+        <div class="cab"><span><i></i>Valor por flujos</span><b>665</b></div>
+        <i class="bar min gx" style="width:0.26%;--d:.1s"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 52 · Margen de 2031 -->
+<section class="filmina" data-quien="Noelí Carusotti">
+  <header><span class="raya"></span><h2>En 2031 sobra un punto de margen</h2>
+    <p class="bajada">Sobre ventas de 2031, escenario 1</p></header>
+  <div class="cuerpo">
+    <p class="causa a">Primero: el precio no cubre los costos fijos</p>
+    <div class="ecu nums" data-paso="1">
+      <div class="term a"><div class="num"><span class="cuenta" data-hasta="6.72073889277436" data-dec="1">6,7</span><span class="u">%</span></div>
+        <p class="leyenda">Resultado antes de depreciaciones</p></div>
+      <span class="op a" style="--d:.25s">−</span>
+      <div class="term a" style="--d:.35s"><div class="num">5,6<span class="u">%</span></div>
+        <p class="leyenda">Reposición de las plantas</p></div>
+      <span class="op a" style="--d:.6s">=</span>
+      <div class="term fin a" style="--d:.7s"><div class="num">1,1<span class="u">%</span></div>
+        <p class="leyenda">Queda, antes del impuesto</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 53 · Sensibilidad -->
+<section class="filmina" data-quien="Noelí Carusotti">
+  <header><span class="raya"></span><h2>Con cualquier supuesto, el valor ponderado queda debajo del precio</h2>
+    <p class="bajada">$ por acción, según la cuenta</p></header>
+  <div class="cuerpo">
+    <div class="sens" data-cfg='{"esc":18,"base":396,"alto":560,"ancho":150,"barra":104,"ref":{"v":16.1,"t":"Precio:","n":"$ 16,10"},
+      "casos":[{"n":"Recorte en tres ejercicios","v":-5.98416226895997},{"n":"Precio del trimestre","v":-5.48532112874932},{"n":"Proyección","v":-3.66097093750244},
+               {"n":"Precio de 2026","v":2.32943267554702},{"n":"Tres supuestos favorables","v":7.4387072174349},{"n":"Con la recta","v":11.6889525935254}]}'></div>
+  </div>
+</section>
+
+<!-- 54 · Qué supone el precio -->
+<section class="filmina" data-quien="Noelí Carusotti">
+  <header><span class="raya"></span><h2>El precio de mercado supone un margen operativo de 39%</h2>
+    <p class="bajada">Margen operativo sobre ventas, escenario 1</p></header>
+  <div class="cuerpo">
+    <div class="escg" data-fijo="1" data-cfg='{"x":["Proyectado en 2031","Mejor año: 2022","Necesario"],"dec":1,"suf":"%","esc":8.6,"base":400,"alto":452,"ancho":345,"barra":200,"heroe":2,"sinmuestra":true,
+      "cb":["#0A2A5E","#8E99AE","#CB5A29"],"ley":"margen necesario desde 2031",
+      "bot":[["Riesgo país de diciembre","911"],["Riesgo país de junio","426"]],
+      "s":[[1.08201851401485,24.8,38.9671602600515],[1.08201851401485,24.8,24.0]]}'></div>
+  </div>
+</section>
+
+<!-- 55 · Cierre -->
+<section class="filmina" data-quien="Noelí Carusotti">
+  <header><span class="raya"></span><h2>Con estos flujos, la acción vale menos que su precio</h2></header>
+  <div class="cuerpo cierre">
+    <p class="tesis a">Dos accionistas tienen el 89% y no hay dividendos: el minoritario no dispone de los activos</p>
+    <div>
+      <p class="leyenda a" data-paso="1">El dato a seguir</p>
+      <p class="clave a" data-paso="1" style="--d:.2s;font-size:132px">Precio real de venta</p>
+    </div>
+  </div>
+</section>
+
 <footer id="pie"><span id="quien"></span><span id="numero"></span></footer>
 </div>
 
@@ -1343,6 +1581,9 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   }
   cada('.escg', function(c){
     var g = JSON.parse(c.getAttribute('data-cfg')), n = g.x.length, an = g.ancho, bw = g.barra, base = g.base, m0 = g.margen || 0;
+    var cero = !!g.cero, bot = g.bot || [['Escenario 1', g.prob[0]], ['Escenario 2', g.prob[1]], ['Escenario 3', g.prob[2]]];
+    function col(e){ return cero ? (e === 0 ? '#4B5A78' : COLOR[e - 1]) : COLOR[e - 1]; }
+    function ser(e){ return g.s[cero ? e : e - 1]; }
     var h = '<div class="eplot" style="width:' + (m0 + n * an) + 'px;height:' + g.alto + 'px"><div class="ebase a" style="top:' + (base - 1) + 'px"></div>';
     if (g.ref) {
       var yr = Math.round(base - g.ref.v * g.esc);
@@ -1351,38 +1592,63 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
     }
     g.x.forEach(function(x, i){
       var pos = g.s[0][i] >= 0, d = (i * 0.08).toFixed(2);
-      h += '<i class="ebar gy' + (pos ? '' : ' neg') + (g.real0 && i === 0 ? ' real' : '') + '" style="left:' + (m0 + i * an + (an - bw) / 2) + 'px;width:' + bw + 'px;--d:' + d + 's"></i>'
+      h += '<i class="ebar gy' + (pos ? '' : ' neg') + ((g.real0 && i === 0) || (g.gris && g.gris.indexOf(i) >= 0) ? ' real' : '') + '" style="left:' + (m0 + i * an + (an - bw) / 2) + 'px;width:' + bw + 'px;--d:' + d + 's' + (g.cb ? ';background:' + g.cb[i] : '') + '"></i>'
         + '<div class="eval a' + (g.dentro ? ' dentro' : '') + '" style="left:' + (m0 + i * an - 40) + 'px;width:' + (an + 80) + 'px;--d:' + (0.4 + i * 0.08).toFixed(2) + 's' + (g.fval ? ';font-size:' + g.fval + 'px' : '') + '"></div>'
         + '<div class="ecat a" style="left:' + (m0 + i * an - 40) + 'px;width:' + (an + 80) + 'px;top:' + (pos ? base + 12 : base - 50) + 'px;--d:' + d + 's">' + x + '</div>';
     });
-    h += '</div><div class="elado a" data-interactivo style="--d:.3s"><div class="num"><span class="ehero"></span>' + (g.suf ? '<span class="u">' + g.suf + '</span>' : '') + '</div>'
+    h += '</div><div class="elado' + (bot.length > 3 ? ' cuatro' : '') + ' a" data-interactivo style="--d:.3s"><div class="num"><span class="ehero"></span>' + (g.suf ? '<span class="u">' + g.suf + '</span>' : '') + '</div>'
       + '<p class="leyenda">' + g.ley + '</p>';
-    ['Escenario 1', 'Escenario 2', 'Escenario 3'].forEach(function(nm, k){
-      h += '<button type="button" class="esc-btn" data-e="' + (k + 1) + '"><i style="background:' + COLOR[k] + '"></i><span>' + nm + '</span><b>' + g.prob[k] + '</b></button>';
+    bot.forEach(function(b, k){
+      var e = cero ? k : k + 1;
+      h += '<button type="button" class="esc-btn" data-e="' + e + '">' + (g.sinmuestra ? '' : '<i style="background:' + col(e) + '"></i>') + '<span>' + b[0] + '</span><b>' + b[1] + '</b></button>';
     });
     c.innerHTML = h + '</div>';
-    var bars = c.querySelectorAll('.ebar'), vals = c.querySelectorAll('.eval'), hero = c.querySelector('.ehero');
+    var bars = c.querySelectorAll('.ebar'), vals = c.querySelectorAll('.eval'), cats = c.querySelectorAll('.ecat'), hero = c.querySelector('.ehero');
+    c._min = cero ? 0 : 1; c._max = cero ? bot.length - 1 : bot.length;
     c._pinta = function(e, animar){
-      var v = g.s[e - 1];
-      c.style.setProperty('--ce', COLOR[e - 1]);
+      var v = ser(e);
+      c.style.setProperty('--ce', col(e));
       for (var i = 0; i < n; i++) {
         var hh = Math.max(4, Math.round(Math.abs(v[i]) * g.esc)), pos = v[i] >= 0;
         bars[i].style.height = hh + 'px';
         bars[i].style.top = (pos ? base - hh : base + 2) + 'px';
+        bars[i].classList.toggle('neg', !pos);
+        cats[i].style.top = (pos ? base + 12 : base - 50) + 'px';
         vals[i].style.top = (g.dentro ? base - hh + 12 : (pos ? base - hh - 52 : base + hh + 10)) + 'px';
         mover(vals[i], v[i], g.dec, g.suf, animar);
       }
       mover(hero, v[g.heroe], g.dec, '', animar);
     };
     c._entra = function(){
-      c._pinta(1, false);
+      c._pinta(c._min, false);
       hero._v = 0; hero.textContent = fmt(0, g.dec);
       clearTimeout(c._th);
       c._th = setTimeout(function(){ mover(hero, g.s[0][g.heroe], g.dec, '', true); }, 600);
     };
-    c.setAttribute('data-sel', '1');
-    c._pinta(1, false);
+    c.setAttribute('data-sel', String(c._min));
+    if (cero) c.setAttribute('data-ini', '0');
+    c._pinta(c._min, false);
   });
+
+  /* ---------- sensibilidad: una barra por caso y un botón para resaltar cada una ---------- */
+  cada('.sens', function(c){
+    var g = JSON.parse(c.getAttribute('data-cfg')), n = g.casos.length, an = g.ancho, bw = g.barra, base = g.base;
+    var yr = Math.round(base - g.ref.v * g.esc);
+    var h = '<div class="eplot" style="width:' + (n * an) + 'px;height:' + g.alto + 'px"><div class="ebase a" style="top:' + (base - 1) + 'px"></div>'
+      + '<div class="eref a" style="top:' + (yr - 2) + 'px;--d:.6s"></div>'
+      + '<div class="ereft a" style="bottom:' + (g.alto - yr + 12) + 'px;--d:.6s">' + g.ref.t + '<b>' + g.ref.n + '</b></div>';
+    var lado = '<div class="slado a" data-interactivo style="--d:.4s">';
+    g.casos.forEach(function(it, i){
+      var hh = Math.max(4, Math.round(Math.abs(it.v) * g.esc)), pos = it.v >= 0, d = (i * 0.08).toFixed(2), txt = fmt(it.v, 2);
+      h += '<i class="sb gy s' + (i + 1) + (pos ? '' : ' neg') + '" style="left:' + (i * an + (an - bw) / 2) + 'px;width:' + bw + 'px;height:' + hh + 'px;top:' + (pos ? base - hh : base + 2) + 'px;--d:' + d + 's"></i>'
+        + '<div class="sval a s' + (i + 1) + '" style="left:' + (i * an - 30) + 'px;width:' + (an + 60) + 'px;top:' + (pos ? base - hh - 52 : base + hh + 10) + 'px;--d:' + (0.4 + i * 0.08).toFixed(2) + 's">' + txt + '</div>';
+      lado += '<button type="button" class="esc-btn" data-e="' + (i + 1) + '"><i style="background:' + (pos ? '#0A2A5E' : '#B3403A') + '"></i><span>' + it.n + '</span><b>' + txt + '</b></button>';
+    });
+    c.innerHTML = h + '</div>' + lado + '</div>';
+    c._max = n;
+    c.setAttribute('data-sel', '0');
+  });
+
 
   /* ---------- una línea: historia y proyección ---------- */
   cada('.linea1', function(c){
@@ -1474,7 +1740,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
     actual = n;
     apagar(nueva);
     Array.prototype.forEach.call(nueva.querySelectorAll('[data-sel]'), function(c){
-      c.setAttribute('data-sel', c.getAttribute('data-fijo') ? '1' : '0');
+      c.setAttribute('data-sel', c.getAttribute('data-ini') || (c.getAttribute('data-fijo') ? '1' : '0'));
       if (c._entra) c._entra();
     });
     void nueva.offsetWidth;
@@ -1508,8 +1774,10 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   });
   function elegir(e){
     cada('.filmina.activa [data-sel]', function(c){
+      var max = c._max || 3;
+      if (+e > max) return;
       if (c.getAttribute('data-fijo')) {
-        if (e === '0' || c.getAttribute('data-sel') === e) return;
+        if (+e < (c._min == null ? 1 : c._min) || c.getAttribute('data-sel') === e) return;
         c.setAttribute('data-sel', e); c._pinta(+e, true);
       } else c.setAttribute('data-sel', c.getAttribute('data-sel') === e ? '0' : e);
     });
@@ -1520,8 +1788,8 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   });
   document.addEventListener('keydown', function(ev){
     if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
-    if (ev.key === '1' || ev.key === '2' || ev.key === '3') elegir(ev.key);
-    else if (ev.key === '0' || ev.key === 'Escape') cada('.filmina.activa [data-sel]:not([data-fijo])', function(c){ c.setAttribute('data-sel', '0'); });
+    if (/^[1-6]$/.test(ev.key)) elegir(ev.key);
+    else if (ev.key === '0' || ev.key === 'Escape') elegir('0');
   });
   var deslizo = false, x0 = null;
   document.addEventListener('click', function(e){
