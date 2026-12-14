@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="675">
 <meta property="og:image:alt" content="Portada: Ferrum S.A., valuación de las acciones, Grupo 5">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Filminas de una exposición universitaria sobre la valuación de las acciones de Ferrum S.A.: la empresa, análisis FODA, análisis financiero y escenarios, proyección y valuación. Presentación de 56 diapositivas en 16:9 que se pasa con las flechas, un clic o deslizando; algunas tienen botones para cambiar de escenario. Fondo crema, azul marino y naranja, cifras grandes y gráficos de barras y líneas.">
+<meta name="claude:search" content="Filminas de una exposición universitaria sobre la valuación de las acciones de Ferrum S.A.: la empresa, análisis FODA, análisis financiero y escenarios, proyección y valuación. Presentación de 52 diapositivas en 16:9 que se pasa con las flechas, un clic o deslizando; algunas tienen botones para cambiar de escenario. Fondo crema, azul marino y naranja, cifras grandes y gráficos de barras y líneas.">
 <style>
 @font-face{
   font-family:"Montserrat";
@@ -849,83 +849,33 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 21 · Liquidez -->
+<!-- 21 · Liquidez y vencimientos -->
 <section class="filmina" data-quien="Rocío Belén Pordomingo">
   <header><span class="raya"></span><h2>Sin vender inventarios, Ferrum no cubre sus deudas de corto plazo</h2></header>
-  <div class="cuerpo arriba">
-    <div class="rangos liq mueve" data-paso="1" style="--dy:150px">
-      <div class="fila a" data-paso="0" style="--c:var(--marino)">
-        <b class="nom">Liquidez corriente</b>
-        <div class="eje"><i class="firme gx" data-paso="0" style="width:87.35%;--d:.2s"></i><i class="ref"></i>
-          <span class="reflbl">1 = cubre el pasivo corriente</span>
-          <span class="val a" data-paso="0" style="left:87.35%;--d:.7s">2,97</span></div>
-      </div>
-      <div class="fila a" data-paso="1" style="--c:var(--naranja)">
-        <b class="nom">Prueba ácida</b>
-        <div class="eje"><i class="firme gx" data-paso="1" style="width:21.18%;--d:.1s"></i><i class="ref"></i>
-          <span class="val a" data-paso="1" style="left:31%;--d:.5s">0,72</span></div>
-      </div>
-    </div>
-    <div class="resto a" data-paso="1" style="--d:.3s">
-      <div class="fila-num"><p class="leyenda">prueba ácida (1,04 en 2025)</p>
-        <div class="num"><span class="cuenta" data-hasta="0.72" data-dec="2">0,72</span></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 22 · Ciclo de caja -->
-<section class="filmina" data-quien="Rocío Belén Pordomingo">
-  <header><span class="raya"></span><h2>El ciclo de caja dura 382 días</h2></header>
-  <div class="cuerpo ciclo">
-    <div class="tira prop">
-      <div class="tira-etq">
-        <div class="etq a" style="flex:411;--d:.3s"><span><i style="background:var(--azul)"></i>Inventarios, saldo promedio (385 al cierre)</span><b>411 días</b></div>
-        <div class="etq der a" data-paso="1" style="flex:28"><span>Cobranza<i style="background:var(--celeste);margin:0 0 0 14px"></i></span><b>+ 28</b></div>
-      </div>
-      <div class="pista">
-        <i class="gx" style="flex:411;background:var(--azul);--d:.15s"></i>
-        <i class="gx" data-paso="1" style="flex:28;background:var(--celeste)"></i>
-      </div>
-    </div>
-    <div class="tira prop abajo-etq">
-      <div class="pista">
-        <i class="gx" data-paso="2" style="flex:382;background:var(--marino)"></i>
-        <i class="gx" data-paso="1" style="flex:57;background:var(--naranja);--d:.25s"></i>
-      </div>
-      <div class="tira-etq">
-        <div class="heroe a" data-paso="2" style="--d:.3s">
-          <div class="num"><span class="cuenta" data-hasta="382">382</span><span class="u pal">días</span></div>
-          <p class="leyenda">ciclo de caja</p>
-        </div>
-        <div class="etq der a" data-paso="1" style="--d:.4s"><span>Pago a proveedores<i style="background:var(--naranja);margin:0 0 0 14px"></i></span><b>− 57</b></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 23 · Vencimientos -->
-<section class="filmina" data-quien="Rocío Belén Pordomingo">
-  <header><span class="raya"></span><h2>El 71% de la deuda financiera vence dentro del año</h2></header>
   <div class="cuerpo dos">
-    <div class="heroe">
-      <div class="num a"><span class="cuenta" data-hasta="71">71</span><span class="u">%</span></div>
-      <p class="leyenda a" style="--d:.2s">de la deuda financiera</p>
+    <div class="pila ancha" style="width:660px">
+      <div class="heroe" data-paso="1">
+        <div class="num a"><span class="cuenta" data-hasta="0.72" data-dec="2">0,72</span></div>
+        <p class="leyenda a" style="--d:.2s">prueba ácida</p>
+      </div>
+      <p class="dato a"><span>Liquidez corriente</span><b>2,97</b></p>
     </div>
-    <div class="comp">
-      <div class="cfila a" style="--c:var(--naranja);--d:.3s">
-        <div class="cab"><span><i></i>Vence en el año</span><b>$ 19.836 millones</b></div>
-        <i class="bar gx" style="width:100%;--d:.35s"></i>
+    <div class="comp" data-paso="2" style="width:900px">
+      <p class="gtit a" style="margin-bottom:-8px">Deuda financiera</p>
+      <div class="cfila a" style="--c:var(--naranja)">
+        <div class="cab"><span><i></i>Vence en el año: 71%</span><b>$ 19.836 millones</b></div>
+        <i class="bar gx" style="width:100%;--d:.1s"></i>
       </div>
-      <div class="cfila a" data-paso="1" style="--c:var(--marino)">
+      <div class="cfila a" style="--c:var(--marino);--d:.3s">
         <div class="cab"><span><i></i>Caja</span><b>$ 12.093 millones</b></div>
-        <i class="bar gx" style="width:61%;--d:.1s"></i>
+        <i class="bar gx" style="width:61%;--d:.4s"></i>
       </div>
-      <p class="grande a" data-paso="1" style="--d:.4s"><b><span class="cuenta" data-hasta="61">61</span>%</b>cubierto con caja</p>
+      <p class="grande a" style="--d:.7s"><b><span class="cuenta" data-hasta="61">61</span>%</b>cubierto con caja</p>
     </div>
   </div>
 </section>
 
-<!-- 24 · Rentabilidad y efecto palanca -->
+<!-- 22 · Rentabilidad y efecto palanca -->
 <section class="filmina" data-quien="Rocío Belén Pordomingo">
   <header><span class="raya"></span><h2>La deuda agranda la pérdida del accionista</h2>
     <p class="bajada a" data-paso="2">El activo rinde menos de lo que cuesta el pasivo</p></header>
@@ -933,7 +883,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
        data-serie='[{"n":"ROA (activo)","v":-5.4,"t":"−5,4%","p":0},{"n":"Costo del pasivo","v":26.9,"t":"26,9%","p":1,"c":"var(--marino)"},{"n":"ROE (patrimonio)","v":-13.1,"dec":1,"suf":"%","p":0,"h":1,"d":0.12}]'></div>
 </section>
 
-<!-- 25 · Flujo operativo -->
+<!-- 23 · Flujo operativo -->
 <section class="filmina" data-quien="Rocío Belén Pordomingo">
   <header><span class="raya"></span><h2>Sin la baja de inventarios, el flujo operativo habría sido de −19.000 millones</h2></header>
   <div class="dv" style="top:342px;height:630px" data-esc="0.0099" data-base="262" data-ancho="480" data-barra="240" data-x0="120" data-heroe="130"
@@ -942,7 +892,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   <p class="nota-pie a">Millones de $ de junio de 2026</p>
 </section>
 
-<!-- 26 · Caja y deuda neta -->
+<!-- 24 · Caja y deuda neta -->
 <section class="filmina" data-quien="Rocío Belén Pordomingo">
   <header><span class="raya"></span><h2>Como la caja bajó, la deuda neta pasó de 4.000 a 16.000 millones</h2></header>
   <div class="cuerpo dos alpie">
@@ -960,28 +910,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   <p class="nota-pie a">Millones de $ de junio de 2026</p>
 </section>
 
-<!-- 27 · Mercado -->
-<section class="filmina" data-quien="Rocío Belén Pordomingo">
-  <header><span class="raya"></span><h2>La acción cotiza al 40% de su valor de libros</h2></header>
-  <div class="cuerpo dos">
-    <div class="heroe">
-      <div class="num a"><span class="cuenta" data-hasta="40">40</span><span class="u">%</span></div>
-      <p class="leyenda a" style="--d:.2s">del valor de libros</p>
-    </div>
-    <div class="comp">
-      <div class="cfila a" style="--c:var(--marino);--d:.3s">
-        <div class="cab"><span><i></i>Valor de libros por acción</span><b>$ 40,35</b></div>
-        <i class="bar gx" style="width:100%;--d:.35s"></i>
-      </div>
-      <div class="cfila a" style="--c:var(--naranja);--d:.55s">
-        <div class="cab"><span><i></i>Cotización al 09/12/2026</span><b>$ 16,10</b></div>
-        <i class="bar gx" style="width:39.9%;--d:.6s"></i>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 28 · Los tres escenarios -->
+<!-- 25 · Los tres escenarios -->
 <section class="filmina" data-quien="Rocío Belén Pordomingo">
   <header><span class="raya"></span><h2>Proyectamos con los tres escenarios de la cátedra</h2></header>
   <div class="cuerpo">
@@ -997,7 +926,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 29 · Inflación -->
+<!-- 26 · Inflación -->
 <section class="filmina" data-quien="Rocío Belén Pordomingo">
   <header><span class="raya"></span><h2>La inflación baja en los tres escenarios</h2>
     <p class="bajada">Inflación de cada ejercicio de Ferrum, de julio a junio</p></header>
@@ -1009,7 +938,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 30 · Mercado de sanitarios -->
+<!-- 27 · Mercado de sanitarios -->
 <section class="filmina" data-quien="Rocío Belén Pordomingo">
   <header><span class="raya"></span><h2>El mercado crece entre 11% y 25% hasta 2031</h2>
     <p class="bajada">Índice del mercado de sanitarios por ejercicio, 2026 = 100</p></header>
@@ -1021,7 +950,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 31 · Volumen y precio -->
+<!-- 28 · Volumen y precio -->
 <section class="filmina" data-quien="Rocío Belén Pordomingo">
   <header><span class="raya"></span><h2>Ningún escenario trae más volumen y mejor precio a la vez</h2>
     <p class="bajada leg"><i style="background:var(--marino)"></i>Volumen: mercado de sanitarios<i style="background:var(--naranja)"></i>Precio: tipo de cambio real. Acumulado a 2031</p></header>
@@ -1043,20 +972,9 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 32 · Conclusión de los escenarios -->
-<section class="filmina" data-quien="Rocío Belén Pordomingo">
-  <header><span class="raya"></span><h2>La recuperación depende de que Ferrum baje sus costos fijos</h2></header>
-  <div class="cuerpo cierre">
-    <p class="tesis a">El salario real se mantiene.<br>La tasa queda por encima de la inflación.</p>
-    <div>
-      <p class="leyenda a" data-paso="1">Lo que Ferrum tiene que bajar</p>
-      <p class="clave a" data-paso="1" style="--d:.2s">Costos fijos</p>
-    </div>
-  </div>
-</section>
 
 
-<!-- 33 · Apertura de Iara -->
+<!-- 29 · Apertura de Iara -->
 <section class="filmina apertura" data-quien="Iara María Buzzi" data-pie="no">
   <div class="onda"></div>
   <p class="quien a">Iara María Buzzi</p>
@@ -1071,7 +989,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </ol>
 </section>
 
-<!-- 34 · Punto de equilibrio -->
+<!-- 30 · Punto de equilibrio -->
 <section class="filmina" data-quien="Iara María Buzzi">
   <header><span class="raya"></span><h2>Ferrum necesita vender 34% más para cubrir sus costos fijos</h2>
     <p class="bajada">En millones de unidades</p></header>
@@ -1101,7 +1019,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 35 · Supuestos -->
+<!-- 31 · Supuestos -->
 <section class="filmina" data-quien="Iara María Buzzi">
   <header><span class="raya"></span><h2>Cinco supuestos sostienen la proyección</h2></header>
   <div class="cuerpo">
@@ -1115,7 +1033,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 36 · Flujo de fondos por escenario -->
+<!-- 32 · Flujo de fondos por escenario -->
 <section class="filmina" data-quien="Iara María Buzzi">
   <header><span class="raya"></span><h2>El flujo es negativo en 2027 y 2028 y positivo desde 2029</h2>
     <p class="bajada">Flujo de fondos libre, en millones de $ de junio de 2026</p></header>
@@ -1127,7 +1045,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 37 · Baja de inventarios -->
+<!-- 33 · Baja de inventarios -->
 <section class="filmina" data-quien="Iara María Buzzi">
   <header><span class="raya"></span><h2>El flujo positivo viene de la baja de inventarios, que no se repite</h2></header>
   <div class="cuerpo dos">
@@ -1143,7 +1061,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 38 · Resultado antes de depreciaciones -->
+<!-- 34 · Resultado antes de depreciaciones -->
 <section class="filmina" data-quien="Iara María Buzzi">
   <header><span class="raya"></span><h2>El resultado antes de depreciaciones recién es positivo en 2030</h2>
     <p class="bajada">Resultado antes de depreciaciones sobre ventas</p></header>
@@ -1155,7 +1073,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 39 · Sensibilidad: precio y volumen -->
+<!-- 35 · Sensibilidad: precio y volumen -->
 <section class="filmina" data-quien="Iara María Buzzi">
   <header><span class="raya"></span><h2>Un punto de precio pesa casi el doble que uno de volumen</h2></header>
   <div class="cuerpo dos">
@@ -1176,7 +1094,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 40 · Sensibilidad: costos fijos -->
+<!-- 36 · Sensibilidad: costos fijos -->
 <section class="filmina" data-quien="Iara María Buzzi">
   <header><span class="raya"></span><h2>Sin el ajuste de costos fijos, el resultado de 2031 sería negativo</h2>
     <p class="bajada">Resultado antes de depreciaciones de 2031, escenario 1</p></header>
@@ -1185,7 +1103,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   <p class="nota-pie a">Millones de $ de junio de 2026</p>
 </section>
 
-<!-- 41 · Control con el trimestre -->
+<!-- 37 · Control con el trimestre -->
 <section class="filmina" data-quien="Iara María Buzzi">
   <header><span class="raya"></span><h2>El modelo reproduce el trimestre real con 1% de diferencia</h2>
     <p class="bajada">Resultado operativo de julio a septiembre de 2026</p></header>
@@ -1216,7 +1134,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 42 · Delta financiación -->
+<!-- 38 · Delta financiación -->
 <section class="filmina" data-quien="Iara María Buzzi">
   <header><span class="raya"></span><h2>Ferrum necesita financiación adicional todos los años</h2>
     <p class="bajada">Delta financiación al cierre de cada ejercicio</p></header>
@@ -1229,7 +1147,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 43 · Intereses -->
+<!-- 39 · Intereses -->
 <section class="filmina" data-quien="Iara María Buzzi">
   <header><span class="raya"></span><h2>La causa son los intereses, no el negocio</h2>
     <p class="bajada">En moneda corriente, escenario 1</p></header>
@@ -1254,7 +1172,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 44 · Consistencia con la historia -->
+<!-- 40 · Consistencia con la historia -->
 <section class="filmina" data-quien="Iara María Buzzi">
   <header><span class="raya"></span><h2>La proyección llega al equilibrio, no recupera los márgenes</h2>
     <p class="bajada">Margen bruto sobre ventas</p></header>
@@ -1268,7 +1186,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 45 · Valuación (pendiente) -->
+<!-- 41 · Valuación (pendiente) -->
 <section class="filmina apertura" data-quien="Noelí Carusotti" data-pie="no">
   <div class="onda"></div>
   <p class="quien a">Noelí Carusotti</p>
@@ -1284,7 +1202,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 </section>
 
 
-<!-- 46 · Cómo se calcula -->
+<!-- 42 · Cómo se calcula -->
 <section class="filmina" data-quien="Noelí Carusotti">
   <header><span class="raya"></span><h2>El valor de la acción sale de los flujos, menos la deuda</h2></header>
   <div class="cuerpo cuenta2">
@@ -1305,7 +1223,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 47 · Rendimiento que pide el accionista -->
+<!-- 43 · Rendimiento que pide el accionista -->
 <section class="filmina" data-quien="Noelí Carusotti">
   <header><span class="raya"></span><h2>El accionista pide 18,7% en dólares, y casi la mitad es riesgo país</h2></header>
   <div class="cuerpo">
@@ -1328,7 +1246,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 48 · Tasa de descuento en pesos -->
+<!-- 44 · Tasa de descuento en pesos -->
 <section class="filmina" data-quien="Noelí Carusotti">
   <header><span class="raya"></span><h2>Un peso de 2031 vale hoy 24 centavos</h2></header>
   <div class="cuerpo dos">
@@ -1347,7 +1265,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 49 · Valor de la empresa y deuda -->
+<!-- 45 · Valor de la empresa y deuda -->
 <section class="filmina" data-quien="Noelí Carusotti">
   <header><span class="raya"></span><h2>El negocio vale menos que lo que debe</h2>
     <p class="bajada">Millones de $. La deuda incluye el plan de facilidades</p></header>
@@ -1358,7 +1276,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 50 · Valor y precio -->
+<!-- 46 · Valor y precio -->
 <section class="filmina" data-quien="Noelí Carusotti">
   <header><span class="raya"></span><h2>El valor estimado es menor que el precio de mercado</h2></header>
   <div class="cuerpo">
@@ -1373,7 +1291,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 51 · Balance contra flujos -->
+<!-- 47 · Balance contra flujos -->
 <section class="filmina" data-quien="Noelí Carusotti">
   <header><span class="raya"></span><h2>El balance muestra lo invertido; los flujos, lo que genera</h2></header>
   <div class="cuerpo dos">
@@ -1396,7 +1314,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 52 · Margen de 2031 -->
+<!-- 48 · Margen de 2031 -->
 <section class="filmina" data-quien="Noelí Carusotti">
   <header><span class="raya"></span><h2>En 2031 sobra un punto de margen</h2>
     <p class="bajada">Sobre ventas de 2031, escenario 1</p></header>
@@ -1415,7 +1333,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 53 · Sensibilidad -->
+<!-- 49 · Sensibilidad -->
 <section class="filmina" data-quien="Noelí Carusotti">
   <header><span class="raya"></span><h2>Con cualquier supuesto, el valor ponderado queda debajo del precio</h2>
     <p class="bajada">$ por acción, según la cuenta</p></header>
@@ -1426,7 +1344,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 54 · Qué supone el precio -->
+<!-- 50 · Qué supone el precio -->
 <section class="filmina" data-quien="Noelí Carusotti">
   <header><span class="raya"></span><h2>El precio de mercado supone un margen operativo de 39%</h2>
     <p class="bajada">Margen operativo sobre ventas, escenario 1</p></header>
@@ -1439,7 +1357,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 55 · Conclusión de todo el trabajo -->
+<!-- 51 · Conclusión de todo el trabajo -->
 <section class="filmina" data-quien="Noelí Carusotti">
   <header><span class="raya"></span><h2>En definitiva, Ferrum vale hoy menos que su precio de mercado</h2></header>
   <div class="cuerpo">
@@ -1451,7 +1369,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 56 · Frase de cierre y agradecimiento -->
+<!-- 52 · Frase de cierre y agradecimiento -->
 <section class="filmina apertura fin" data-pie="no">
   <div class="onda"></div>
   <span class="raya a"></span>
