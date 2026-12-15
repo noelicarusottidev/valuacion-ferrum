@@ -437,6 +437,18 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 .apertura.fin .raya{margin:0 0 44px}
 .lema{font-size:104px;line-height:1.08;font-weight:800;letter-spacing:-.03em;max-width:1500px;text-wrap:balance}
 .gracias{font-size:54px;font-weight:600;color:var(--tinta2);margin-top:64px}
+.grupofin{display:block;font-size:30px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--marino);margin-top:22px}
+.dosc{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;margin-top:10px}
+.dosc .cau{display:grid;grid-template-columns:580px 1fr;align-items:center;column-gap:60px;border-top:3px solid var(--linea);padding-top:38px}
+.dosc .causa{color:var(--marino);font-size:50px;line-height:1.15;display:flex}
+.dosc .causa b{font-size:50px}
+.dosc .num{font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--marino);font-size:136px}
+.dosc .num .u{font-size:.5em;margin-left:6px}
+.dosc .leyenda{font-size:32px;line-height:1.2;color:var(--tinta2);margin-top:14px}
+.ecu2{display:flex;align-items:flex-start;gap:24px}
+.ecu2 .op{font-size:88px;font-weight:800;color:var(--tinta2);line-height:1;margin-top:22px}
+.ecu2 .fin .num{color:var(--naranja)}
+.ecu2 .leyenda{max-width:270px;font-size:29px}
 .pila.ancha .num .u.pal{font-size:.3em}
 /* Barras por escenario con una opción "ponderado" */
 .escg[data-sel="0"] .esc-btn:not([data-e="0"]){opacity:.45}
@@ -1786,21 +1798,26 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 48 · Margen de 2031 -->
+<!-- 48 · Dos causas: precio de hoy y margen de 2031 -->
 <section class="filmina" data-quien="Noelí Carusotti">
-  <header><span class="raya"></span><h2>En 2031 sobra un punto de margen</h2>
-    <p class="bajada">Sobre ventas de 2031, escenario 1</p></header>
+  <header><span class="raya"></span><h2>Dos causas: el precio de hoy y el margen de 2031</h2></header>
   <div class="cuerpo">
-    <p class="causa a">Primero: el precio no cubre los costos fijos</p>
-    <div class="ecu nums" data-paso="1">
-      <div class="term a"><div class="num"><span class="cuenta" data-hasta="6.72073889277436" data-dec="1">6,7</span><span class="u">%</span></div>
-        <p class="leyenda">Resultado antes de depreciaciones</p></div>
-      <span class="op a" style="--d:.25s">−</span>
-      <div class="term a" style="--d:.35s"><div class="num">5,6<span class="u">%</span></div>
-        <p class="leyenda">Reposición de las plantas</p></div>
-      <span class="op a" style="--d:.6s">=</span>
-      <div class="term fin a" style="--d:.7s"><div class="num">1,1<span class="u">%</span></div>
-        <p class="leyenda">Queda, antes del impuesto</p></div>
+    <div class="dosc">
+      <div class="cau a">
+        <p class="causa"><b>1</b><span>El precio no cubre los costos fijos</span></p>
+        <div><div class="num"><span class="cuenta" data-hasta="74.6441996169225" data-dec="0">75</span><span class="u">%</span></div>
+        <p class="leyenda">Ventas de 2026 sobre las ventas de equilibrio</p></div>
+      </div>
+      <div class="cau a" data-paso="1">
+        <p class="causa"><b>2</b><span>En 2031 sobra un punto de margen</span></p>
+        <div class="ecu2">
+          <div><div class="num">6,7<span class="u">%</span></div><p class="leyenda">Margen antes de depreciaciones</p></div>
+          <span class="op">−</span>
+          <div><div class="num">5,6<span class="u">%</span></div><p class="leyenda">Reposición de las plantas</p></div>
+          <span class="op">=</span>
+          <div class="fin"><div class="num">1,1<span class="u">%</span></div><p class="leyenda">Queda</p></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1846,7 +1863,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   <div class="onda"></div>
   <span class="raya a"></span>
   <p class="lema a" style="--d:.15s">Los activos cuentan<br>la historia;<br>los flujos, <span style="color:var(--naranja)">el futuro</span></p>
-  <p class="gracias a" data-paso="2">Muchas gracias</p>
+  <p class="gracias a" data-paso="2">Muchas gracias<span class="grupofin">Grupo N.º 5</span></p>
 </section>
 
 <footer id="pie"><span id="quien"></span><span id="numero"></span></footer>
