@@ -983,7 +983,6 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 <!-- 2 · Apertura de Mica -->
 <section class="filmina apertura" data-quien="Micaela Trombetta" data-pie="no">
   <div class="onda"></div>
-  <p class="quien a">Micaela Trombetta</p>
   <span class="raya a" style="--d:.1s"></span>
   <h1 class="a" style="--d:.18s">La empresa</h1>
   <ol class="ruta a" style="--d:.4s">
@@ -1145,7 +1144,6 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 <!-- 10 · Apertura de Yenni -->
 <section class="filmina apertura" data-quien="Jennifer Panica Colque" data-pie="no" style="--cuerpo-tema:170px">
   <div class="onda"></div>
-  <p class="quien a">Jennifer Panica Colque</p>
   <span class="raya a" style="--d:.1s"></span>
   <h1 class="a" style="--d:.18s">Análisis FODA</h1>
   <ol class="ruta a" style="--d:.4s">
@@ -1271,7 +1269,6 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 <!-- 17 · Apertura de Rocío -->
 <section class="filmina apertura" data-quien="Rocío Belén Pordomingo" data-pie="no" style="--cuerpo-tema:124px">
   <div class="onda"></div>
-  <p class="quien a">Rocío Belén Pordomingo</p>
   <span class="raya a" style="--d:.1s"></span>
   <h1 class="a" style="--d:.18s">Análisis financiero<br>y escenarios</h1>
   <ol class="ruta a" style="--d:.4s">
@@ -1454,7 +1451,6 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 <!-- 29 · Apertura de Iara -->
 <section class="filmina apertura" data-quien="Iara María Buzzi" data-pie="no">
   <div class="onda"></div>
-  <p class="quien a">Iara María Buzzi</p>
   <span class="raya a" style="--d:.1s"></span>
   <h1 class="a" style="--d:.18s">Proyección</h1>
   <ol class="ruta a" style="--d:.4s">
@@ -1666,7 +1662,6 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 <!-- 41 · Valuación (pendiente) -->
 <section class="filmina apertura" data-quien="Noelí Carusotti" data-pie="no">
   <div class="onda"></div>
-  <p class="quien a">Noelí Carusotti</p>
   <span class="raya a" style="--d:.1s"></span>
   <h1 class="a" style="--d:.18s">Valuación</h1>
   <ol class="ruta a" style="--d:.4s">
@@ -2162,7 +2157,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
     void nueva.offsetWidth;
     nueva.classList.add('activa');
     escena.setAttribute('data-pie', nueva.getAttribute('data-pie') || 'si');
-    document.getElementById('quien').textContent = nueva.getAttribute('data-quien') || '';
+    document.getElementById('quien').textContent = '';
     document.getElementById('numero').textContent = n + 1;
     setTimeout(function(){ if (filminas[actual] === nueva) pintar(nueva); }, sinAnim ? 30 : 160);
     try { history.replaceState(null, '', '#' + (n + 1)); } catch (e) {}
