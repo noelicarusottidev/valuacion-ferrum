@@ -449,6 +449,56 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 .ecu2 .op{font-size:88px;font-weight:800;color:var(--tinta2);line-height:1;margin-top:22px}
 .ecu2 .fin .num{color:var(--naranja)}
 .ecu2 .leyenda{max-width:270px;font-size:29px}
+/* ---------- Simuladores de la valuación: interruptores (49) y barra de precio (50) ---------- */
+.inter{flex:1;display:grid;grid-template-columns:690px 1fr;column-gap:90px;align-items:center}
+.ilado{display:flex;flex-direction:column;gap:18px}
+.int-btn{font:inherit;color:inherit;display:flex;align-items:center;gap:26px;width:100%;padding:24px 28px;border:3px solid var(--linea);
+  border-radius:14px;background:var(--blanco);cursor:pointer;text-align:left;transition:border-color .25s}
+.int-btn i{flex:none;width:76px;height:42px;border-radius:21px;background:#C9CED8;position:relative;transition:background-color .25s}
+.int-btn i::after{content:"";position:absolute;top:5px;left:5px;width:32px;height:32px;border-radius:50%;background:#fff;transition:transform .25s var(--suave)}
+.int-btn.on{border-color:var(--marino)}
+.int-btn.on i{background:var(--naranja)}
+.int-btn.on i::after{transform:translateX(34px)}
+.int-btn span{font-size:34px;font-weight:700;line-height:1.15}
+.int-btn small{display:block;font-size:26px;font-weight:500;color:var(--tinta2);margin-top:6px}
+.ires .num{font-size:210px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--marino);white-space:nowrap;transition:color .3s}
+.ires .num .u{font-size:.42em;margin-right:16px;letter-spacing:0}
+.inter.negativo .ires .num{color:var(--rojo)}
+.ires .leyenda{font-size:34px;font-weight:500;color:var(--tinta2);margin-top:14px}
+.iesc{position:relative;width:840px;height:170px;margin-top:56px}
+.iesc .ieje{position:absolute;left:0;right:0;top:95px;height:3px;background:var(--linea)}
+.iesc .ibar{position:absolute;top:72px;height:50px;border-radius:0 8px 8px 0;background:var(--marino);
+  transition:left .5s var(--suave),width .5s var(--suave),background-color .3s}
+.iesc .ibar.neg{background:var(--rojo);border-radius:8px 0 0 8px}
+.iesc .icero{position:absolute;left:209px;top:54px;width:3px;height:86px;background:var(--tinta2)}
+.iesc .ict{position:absolute;left:210px;top:142px;transform:translateX(-50%);font-size:26px;font-weight:600;color:var(--tinta2)}
+.iesc .iprecio{position:absolute;left:772px;top:0;height:140px;border-left:4px dashed var(--naranja)}
+.iesc .iprt{position:absolute;left:758px;top:-4px;transform:translateX(-100%);font-size:27px;font-weight:600;color:var(--tinta2);white-space:nowrap;text-align:right}
+.iesc .iprt b{display:block;font-size:44px;line-height:1.1;font-weight:800;color:var(--naranja)}
+.desl{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+.dnums{display:flex;align-items:flex-start;gap:44px}
+.dn{width:520px}
+.dn .num{font-size:170px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--marino);white-space:nowrap;transition:color .3s}
+.dn .num .u0{font-size:.42em;margin-right:14px;letter-spacing:0}
+.dn .num .u{font-size:.5em;margin-left:6px}
+.dn .leyenda{font-size:32px;font-weight:500;line-height:1.2;color:var(--tinta2);margin-top:14px}
+.dnums .op{font-size:100px;font-weight:800;color:var(--tinta2);line-height:1;margin-top:34px}
+.desl.alto .dm .num{color:var(--naranja)}
+.drefs{margin-left:auto;align-self:center;border-left:3px solid var(--linea);padding-left:36px}
+.drefs p{font-size:28px;font-weight:500;line-height:1.2;color:var(--tinta2);margin:0}
+.drefs p+p{margin-top:22px}
+.drefs b{display:block;font-size:54px;line-height:1.1;font-weight:800;color:var(--marino)}
+.dpista{position:relative;padding-bottom:118px}
+.dpista input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;border-radius:14px;margin:18px 0 0;cursor:pointer;outline:none;
+  background:linear-gradient(to right,var(--marino) 0,var(--marino) calc(32px + (100% - 64px)*.522),var(--naranja) calc(32px + (100% - 64px)*.522),var(--naranja) 100%)}
+.dpista input::-webkit-slider-thumb{-webkit-appearance:none;width:64px;height:64px;border-radius:50%;background:#fff;border:7px solid var(--marino);
+  box-shadow:0 4px 14px rgba(10,42,94,.28);cursor:grab}
+.dpista input::-moz-range-thumb{width:50px;height:50px;border-radius:50%;background:#fff;border:7px solid var(--marino);cursor:grab}
+.dpista input::-moz-range-track{background:transparent}
+.dmarcas span{position:absolute;top:74px;transform:translateX(-50%);font-size:36px;line-height:1.15;font-weight:800;color:var(--marino);white-space:nowrap;text-align:center}
+.dmarcas small{display:block;font-size:26px;font-weight:500;color:var(--tinta2)}
+.dmarcas .ini{transform:none;text-align:left}
+.dmarcas .fin{transform:translateX(-100%);text-align:right;color:var(--naranja)}
 .pila.ancha .num .u.pal{font-size:.3em}
 /* Barras por escenario con una opción "ponderado" */
 .escg[data-sel="0"] .esc-btn:not([data-e="0"]){opacity:.45}
@@ -1822,26 +1872,48 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   </div>
 </section>
 
-<!-- 49 · Sensibilidad -->
+<!-- 49 · Simulador: tres supuestos favorables -->
 <section class="filmina" data-quien="Noelí Carusotti">
-  <header><span class="raya"></span><h2>Con cualquier supuesto, el valor ponderado queda debajo del precio</h2>
+  <header><span class="raya"></span><h2>Con los tres supuestos a favor, el valor sigue debajo del precio</h2>
     <p class="bajada">$ por acción, según la cuenta</p></header>
   <div class="cuerpo">
-    <div class="sens" data-cfg='{"esc":18,"base":396,"alto":560,"ancho":150,"barra":104,"ref":{"v":16.1,"t":"Precio:","n":"$ 16,10"},
-      "casos":[{"n":"Recorte en tres ejercicios","v":-5.98416226895997},{"n":"Precio del trimestre","v":-5.48532112874932},{"n":"Proyección","v":-3.66097093750244},
-               {"n":"Precio de 2026","v":2.32943267554702},{"n":"Tres supuestos favorables","v":7.4387072174349},{"n":"Con la recta","v":11.6889525935254}]}'></div>
+    <div class="inter" data-sel="0" data-v='[-3.66097093750244,2.32943267554702,-1.98318314835398,4.17408708157907,-2.93738947144065,4.95358560444488,-0.672147437930169,7.43870721743489]'>
+      <div class="ilado a" data-interactivo>
+        <button type="button" class="int-btn"><i></i><span>Precio de venta de 2026<small>Sin la baja de 4,4%</small></span></button>
+        <button type="button" class="int-btn"><i></i><span>Ferrum sostiene su participación<small>Plan de mejora</small></span></button>
+        <button type="button" class="int-btn"><i></i><span>Riesgo país de junio<small>426 puntos en lugar de 911</small></span></button>
+      </div>
+      <div class="ires a" style="--d:.2s">
+        <div class="num"><span class="u">$</span><span class="ival">−3,66</span></div>
+        <p class="leyenda">Valor por acción</p>
+        <div class="iesc"><span class="ieje"></span><i class="ibar"></i><span class="icero"></span><span class="ict">0</span>
+          <span class="iprecio"></span><span class="iprt">Precio de mercado<b>$ 16,10</b></span></div>
+      </div>
+    </div>
+    <p class="causa abajo a" data-paso="1">Con la recta de regresión: 11,69 · Menos favorables: −5,49 y −5,98</p>
   </div>
 </section>
 
-<!-- 50 · Qué supone el precio -->
+<!-- 50 · Simulador: qué margen supone cada precio -->
 <section class="filmina" data-quien="Noelí Carusotti">
   <header><span class="raya"></span><h2>El precio de mercado supone un margen operativo de 39%</h2>
     <p class="bajada">Margen operativo sobre ventas, escenario 1</p></header>
   <div class="cuerpo">
-    <div class="escg" data-fijo="1" data-cfg='{"x":["Proyectado en 2031","Mejor año: 2022","Necesario"],"dec":1,"suf":"%","esc":7.3,"base":342,"alto":394,"ancho":345,"barra":200,"heroe":2,"sinmuestra":true,
-      "cb":["#0A2A5E","#8E99AE","#CB5A29"],"ley":"margen necesario desde 2031",
-      "bot":[["Riesgo país de diciembre","911"],["Riesgo país de junio","426"]],
-      "s":[[1.08201851401485,24.8,38.9671602600515],[1.08201851401485,24.8,24.0]]}'></div>
+    <div class="desl" data-sel="0" data-cfg='{"precio":16.1,"medio":8.4,"mejor":24.8,"acc":4617.0483,"deuda":18798.1,"ano":1232.36,"pnc":1.82,"vp":-6225.41512029273,
+      "factor":4.11822294072939,"wacc":0.242214723875139,"g":0.07,"imp":0.35,"ct":-3923.39277032876,"ventas":255774.664271119}'>
+      <div class="dnums a">
+        <div class="dn"><div class="num"><span class="u0">$</span><span class="dprecio">16,10</span></div><p class="leyenda">Precio de la acción</p></div>
+        <span class="op">→</span>
+        <div class="dn dm"><div class="num"><span class="dmargen">39,0</span><span class="u">%</span></div><p class="leyenda">Margen necesario desde 2031</p></div>
+        <div class="drefs"><p>Proyectado en 2031<b>1,1%</b></p><p>Mejor año: 2022<b>24,8%</b></p></div>
+      </div>
+      <div class="dpista a" data-interactivo style="--d:.3s">
+        <input type="range" min="0" max="16.1" step="0.05" value="16.1" aria-label="Precio de la acción">
+        <div class="dmarcas"><span class="ini" style="left:0">$ 0</span>
+          <span style="left:calc(32px + (100% - 64px)*.522)">$ 8,40<small>Con el margen de 2022</small></span>
+          <span class="fin" style="left:100%">$ 16,10<small>Precio de mercado</small></span></div>
+      </div>
+    </div>
     <p class="causa abajo a" data-paso="1">Dos accionistas tienen el 89% y no hay dividendos</p>
   </div>
 </section>
@@ -2078,6 +2150,56 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   });
 
 
+  /* ---------- simulador: tres supuestos que se prenden y apagan (un valor por combinación) ---------- */
+  cada('.inter', function(c){
+    var v = JSON.parse(c.getAttribute('data-v')), est = 0, ESC = 35, X0 = 210;
+    var val = c.querySelector('.ival'), bar = c.querySelector('.ibar'), bts = c.querySelectorAll('.int-btn');
+    function pinta(animar){
+      var x = v[est], w = Math.abs(x) * ESC;
+      Array.prototype.forEach.call(bts, function(b, i){
+        var on = !!(est & (1 << i)); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      mover(val, x, 2, '', animar);
+      bar.style.left = (x >= 0 ? X0 : X0 - w) + 'px'; bar.style.width = w + 'px';
+      bar.classList.toggle('neg', x < 0); c.classList.toggle('negativo', x < 0);
+    }
+    Array.prototype.forEach.call(bts, function(b, i){
+      b.addEventListener('click', function(){ est ^= (1 << i); pinta(true); b.blur(); });
+    });
+    c._max = -1;
+    c._tecla = function(k){ if (k === 0) est = 0; else if (k <= bts.length) est ^= (1 << (k - 1)); else return; pinta(true); };
+    c._entra = function(){ est = 0; val._v = null; pinta(false); };
+    pinta(false);
+  });
+
+  /* ---------- simulador: precio de la acción y margen operativo que lo justifica (cuenta de la hoja Valuación) ---------- */
+  cada('.desl', function(c){
+    var g = JSON.parse(c.getAttribute('data-cfg')), inp = c.querySelector('input'), ep = c.querySelector('.dprecio'), em = c.querySelector('.dmargen'), rf;
+    function margen(p){
+      var ev = p * g.acc + g.deuda - g.ano + g.pnc, flujo = (ev - g.vp) * g.factor * (g.wacc - g.g);
+      return (flujo + g.ct * g.g) / ((1 + g.g) * (1 - g.imp)) / g.ventas * 100;
+    }
+    function pinta(p){ var m = margen(p); ep.textContent = fmt(p, 2); em.textContent = fmt(m, 1); c.classList.toggle('alto', m > g.mejor + 0.05); }
+    function llevar(hasta){
+      cancelAnimationFrame(rf);
+      var desde = +inp.value, t0 = null;
+      if (quieto) { inp.value = hasta; pinta(hasta); return; }
+      (function cuadro(t){
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - k, 3), p = desde + (hasta - desde) * e;
+        inp.value = p; pinta(k < 1 ? p : hasta);
+        if (k < 1) rf = requestAnimationFrame(cuadro);
+      })(performance.now());
+    }
+    inp.addEventListener('input', function(){ cancelAnimationFrame(rf); pinta(+inp.value); });
+    inp.addEventListener('change', function(){ inp.blur(); });
+    c._max = -1;
+    c._tecla = function(k){ var a = [g.precio, 0, g.medio, g.precio]; if (k < a.length) llevar(a[k]); };
+    c._entra = function(){ cancelAnimationFrame(rf); inp.value = g.precio; pinta(g.precio); };
+    c._margen = margen;
+    pinta(g.precio);
+  });
+
   /* ---------- una línea: historia y proyección ---------- */
   cada('.linea1', function(c){
     var g = JSON.parse(c.getAttribute('data-cfg'));
@@ -2185,6 +2307,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   /* ---------- teclado, clic y pantalla táctil ---------- */
   document.addEventListener('keydown', function(e){
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target && e.target.tagName === 'INPUT') e.target.blur();
     var k = e.key;
     if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); avanzar(); }
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); volver(); }
@@ -2216,6 +2339,8 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   });
   document.addEventListener('keydown', function(ev){
     if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    var sim = document.querySelector('.filmina.activa .inter,.filmina.activa .desl');
+    if (sim) { if (/^[0-9]$/.test(ev.key)) sim._tecla(+ev.key); else if (ev.key === 'Escape') sim._tecla(0); return; }
     if (/^[1-6]$/.test(ev.key)) elegir(ev.key);
     else if (ev.key === '0' || ev.key === 'Escape') elegir('0');
   });
@@ -2225,7 +2350,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
     if (e.target.closest('[data-interactivo],a,button,input,select')) return;
     avanzar();
   });
-  document.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; deslizo = false; }, {passive:true});
+  document.addEventListener('touchstart', function(e){ if (e.target.closest && e.target.closest('input')) { x0 = null; return; } x0 = e.touches[0].clientX; deslizo = false; }, {passive:true});
   document.addEventListener('touchend', function(e){
     if (x0 === null) return;
     var dx = e.changedTouches[0].clientX - x0; x0 = null;
