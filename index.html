@@ -465,23 +465,30 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 .int-btn span{font-size:33px;font-weight:700;line-height:1.15;white-space:nowrap}
 .int-btn small{display:block;font-size:26px;font-weight:500;color:var(--tinta2);margin-top:6px;transition:color .35s var(--suave)}
 .int-btn.on small{color:#C9D6EC}
-.ires .num{font-size:210px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--marino);white-space:nowrap;transition:color .3s}
+.ires .num{font-size:186px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--marino);white-space:nowrap;transition:color .3s}
 .ires .num .u{font-size:.42em;margin-right:16px;letter-spacing:0}
 .inter.negativo .ires .num{color:var(--rojo)}
-.ires .leyenda{font-size:34px;font-weight:500;color:var(--tinta2);margin-top:14px}
-.iesc{position:relative;width:840px;height:170px;margin-top:56px}
+.ires .leyenda{font-size:34px;font-weight:500;color:var(--tinta2);margin-top:10px}
+.iesc{position:relative;width:840px;height:208px;margin-top:50px}
 .iesc .ieje{position:absolute;left:0;right:0;top:95px;height:3px;background:var(--linea)}
-.iesc .ibar{position:absolute;top:72px;height:50px;border-radius:0 8px 8px 0;background:var(--marino);
+.iesc .ibar{position:absolute;top:64px;height:64px;border-radius:0 8px 8px 0;background:var(--marino);
   transition:left .5s var(--suave),width .5s var(--suave),background-color .3s}
 .iesc .ibar.neg{background:var(--rojo);border-radius:8px 0 0 8px}
-.iesc .icero{position:absolute;left:209px;top:54px;width:3px;height:86px;background:var(--tinta2)}
-.iesc .ict{position:absolute;left:210px;top:142px;transform:translateX(-50%);font-size:26px;font-weight:600;color:var(--tinta2)}
-.iesc .iprecio{position:absolute;left:772px;top:0;height:140px;border-left:4px dashed var(--naranja)}
-.iesc .iprt{position:absolute;left:758px;top:-4px;transform:translateX(-100%);font-size:27px;font-weight:600;color:var(--tinta2);white-space:nowrap;text-align:right}
+.iesc .icero{position:absolute;left:209px;top:48px;width:3px;height:96px;background:var(--tinta2)}
+.iesc .ict{position:absolute;left:210px;top:148px;transform:translateX(-50%);font-size:28px;font-weight:600;color:var(--tinta2)}
+.iesc .ihueco{position:absolute;top:64px;height:64px;
+  background:repeating-linear-gradient(135deg,rgba(203,90,41,.30) 0 9px,transparent 9px 18px);box-shadow:inset 0 0 0 3px rgba(203,90,41,.6);
+  transition:left .5s var(--suave),width .5s var(--suave)}
+.iesc .ifalta{position:absolute;top:136px;transform:translateX(-50%);white-space:nowrap;font-size:36px;font-weight:600;color:var(--tinta2);
+  transition:left .5s var(--suave)}
+.iesc .ifalta b{font-size:56px;font-weight:800;color:var(--naranja);margin-left:14px}
+.iesc .iprecio{position:absolute;left:772px;top:-52px;height:196px;border-left:4px dashed var(--naranja)}
+.iesc .iprt{position:absolute;left:758px;top:-60px;transform:translateX(-100%);font-size:27px;font-weight:600;color:var(--tinta2);white-space:nowrap;text-align:right}
 .iesc .iprt b{display:block;font-size:44px;line-height:1.1;font-weight:800;color:var(--naranja)}
 .desl{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
 .dnums{display:flex;align-items:flex-start;gap:44px}
 .dn{width:520px}
+.dnums .dn:first-child{width:440px}
 .dn .num{font-size:170px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--marino);white-space:nowrap;transition:color .3s}
 .dn .num .u0{font-size:.42em;margin-right:14px;letter-spacing:0}
 .dn .num .u{font-size:.5em;margin-left:6px}
@@ -1482,7 +1489,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   <header><span class="raya"></span><h2>Con los tres supuestos a favor, el valor sigue debajo del precio</h2>
     <p class="bajada">$ por acción, según la cuenta</p></header>
   <div class="cuerpo">
-    <div class="inter" data-sel="0" data-v='[-3.66097093750244,2.32943267554702,-1.98318314835398,4.17408708157907,-2.93738947144065,4.95358560444488,-0.672147437930169,7.43870721743489]'>
+    <div class="inter" data-sel="0" data-precio="16.1" data-v='[-3.66097093750244,2.32943267554702,-1.98318314835398,4.17408708157907,-2.93738947144065,4.95358560444488,-0.672147437930169,7.43870721743489]'>
       <div class="ilado a" data-interactivo>
         <button type="button" class="int-btn"><i></i><span>Precio de venta de 2026<small>Sin la baja de 4,4%</small></span></button>
         <button type="button" class="int-btn"><i></i><span>Ferrum sostiene su participación<small>Plan de mejora</small></span></button>
@@ -1491,7 +1498,8 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
       <div class="ires a" style="--d:.2s">
         <div class="num"><span class="u">$</span><span class="ival">−3,66</span></div>
         <p class="leyenda">Valor por acción</p>
-        <div class="iesc"><span class="ieje"></span><i class="ibar"></i><span class="icero"></span><span class="ict">0</span>
+        <div class="iesc"><span class="ieje"></span><i class="ihueco"></i><i class="ibar"></i><span class="icero"></span><span class="ict">0</span>
+          <span class="ifalta">Faltan<b>$ <span class="igap">19,76</span></b></span>
           <span class="iprecio"></span><span class="iprt">Precio de mercado<b>$ 16,10</b></span></div>
       </div>
     </div>
@@ -1760,6 +1768,8 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   cada('.inter', function(c){
     var v = JSON.parse(c.getAttribute('data-v')), est = 0, ESC = 35, X0 = 210;
     var val = c.querySelector('.ival'), bar = c.querySelector('.ibar'), bts = c.querySelectorAll('.int-btn');
+    var hueco = c.querySelector('.ihueco'), falta = c.querySelector('.ifalta'), gap = c.querySelector('.igap');
+    var P = +c.getAttribute('data-precio'), PX = X0 + P * ESC;
     function pinta(animar){
       var x = v[est], w = Math.abs(x) * ESC;
       Array.prototype.forEach.call(bts, function(b, i){
@@ -1768,13 +1778,17 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
       mover(val, x, 2, '', animar);
       bar.style.left = (x >= 0 ? X0 : X0 - w) + 'px'; bar.style.width = w + 'px';
       bar.classList.toggle('neg', x < 0); c.classList.toggle('negativo', x < 0);
+      var ini = X0 + Math.max(x, 0) * ESC;
+      hueco.style.left = ini + 'px'; hueco.style.width = Math.max(0, PX - ini) + 'px';
+      falta.style.left = ((ini + PX) / 2) + 'px';
+      mover(gap, P - x, 2, '', animar);
     }
     Array.prototype.forEach.call(bts, function(b, i){
       b.addEventListener('click', function(){ est ^= (1 << i); pinta(true); b.blur(); });
     });
     c._max = -1;
     c._tecla = function(k){ if (k === 0) est = 0; else if (k <= bts.length) est ^= (1 << (k - 1)); else return; pinta(true); };
-    c._entra = function(){ est = 0; val._v = null; pinta(false); };
+    c._entra = function(){ est = 0; val._v = null; gap._v = null; pinta(false); };
     pinta(false);
   });
 
