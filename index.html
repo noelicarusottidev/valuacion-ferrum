@@ -546,6 +546,12 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 .efrase{margin:0;font-size:34px;line-height:1.25;font-weight:600;color:var(--marino);padding-left:24px;border-left:6px solid var(--naranja)}
 .efrase span{display:block;transition:opacity .2s;text-wrap:balance}
 .efrase.angosta{max-width:1060px}
+.dfrase{margin-top:8px;min-height:44px}
+.dn.dm{position:relative}
+.dalerta{position:absolute;left:0;top:-64px;margin:0;white-space:nowrap;font-size:26px;line-height:1.2;font-weight:700;padding:7px 18px;border-radius:12px;border:3px solid transparent;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.dalerta.ver{opacity:1;transform:none}
+.dalerta.igual{color:var(--marino);border-color:var(--marino);background:#fff}
+.dalerta.supera{color:#fff;background:var(--naranja);border-color:var(--naranja)}
 .esc-btn span em{font-style:normal;font-size:26px;font-weight:500;color:var(--tinta2);margin-left:4px}
 /* Sensibilidad: un caso por botón */
 .sens{display:flex;align-items:flex-end;gap:64px;margin-top:auto}
@@ -1495,15 +1501,17 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 
 <!-- 50 · Simulador: qué margen supone cada precio -->
 <section class="filmina" data-quien="Noelí Carusotti">
-  <header><span class="raya"></span><h2>El precio de mercado supone un margen operativo de 39%</h2>
-    <p class="bajada">Margen operativo sobre ventas, escenario 1</p></header>
+  <header><span class="raya"></span><h2>¿Por qué el mercado paga $ 16,10?</h2>
+    <p class="bajada">Margen operativo que hace falta para justificar cada precio, escenario 1</p></header>
   <div class="cuerpo">
     <div class="desl" data-sel="0" data-cfg='{"precio":16.1,"medio":8.4,"mejor":24.8,"acc":4617.0483,"deuda":18798.1,"ano":1232.36,"pnc":1.82,"vp":-6225.41512029273,
-      "factor":4.11822294072939,"wacc":0.242214723875139,"g":0.07,"imp":0.35,"ct":-3923.39277032876,"ventas":255774.664271119}'>
+      "factor":4.11822294072939,"wacc":0.242214723875139,"g":0.07,"imp":0.35,"ct":-3923.39277032876,"ventas":255774.664271119,
+      "frase":["Para que la acción valga más que cero hace falta un margen de 9,3%, y proyectamos 1,1%","Si Ferrum repitiera para siempre su mejor año, la acción valdría $ 8,40","El precio de mercado supone que Ferrum gane 39% de margen para siempre","Cuanto más alto el precio, más margen tendría que ganar Ferrum"],
+      "alerta":["","Igual al mejor año: 2022","Más que cualquier año reciente",""]}'>
       <div class="dnums a">
         <div class="dn"><div class="num"><span class="u0">$</span><span class="dprecio">16,10</span></div><p class="leyenda">Precio de la acción</p></div>
         <span class="op">→</span>
-        <div class="dn dm"><div class="num"><span class="dmargen">39,0</span><span class="u">%</span></div><p class="leyenda">Margen necesario desde 2031</p></div>
+        <div class="dn dm"><p class="dalerta"></p><div class="num"><span class="dmargen">39,0</span><span class="u">%</span></div><p class="leyenda">Margen necesario desde 2031</p></div>
         <div class="drefs"><p>Proyectado en 2031<b>1,1%</b></p><p>Mejor año: 2022<b>24,8%</b></p></div>
       </div>
       <div class="dpista a" data-interactivo style="--d:.3s">
@@ -1513,7 +1521,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
           <span class="fin" style="left:100%">$ 16,10<small>Precio de mercado</small></span></div>
       </div>
     </div>
-    <p class="causa abajo a" data-paso="1">Dos accionistas tienen el 89% y no hay dividendos</p>
+    <p class="efrase dfrase a" data-paso="1"><span></span></p>
   </div>
 </section>
 
@@ -1824,7 +1832,16 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
       var ev = p * g.acc + g.deuda - g.ano + g.pnc, flujo = (ev - g.vp) * g.factor * (g.wacc - g.g);
       return (flujo + g.ct * g.g) / ((1 + g.g) * (1 - g.imp)) / g.ventas * 100;
     }
-    function pinta(p){ var m = margen(p); inp.style.setProperty('--f', (p / g.precio).toFixed(4)); ep.textContent = fmt(p, 2); em.textContent = fmt(m, 1); c.classList.toggle('alto', m > g.mejor + 0.05); }
+    var fr = c.parentNode.querySelector('.dfrase span'), FR = g.frase || [];
+    var al = c.querySelector('.dalerta'), AL = g.alerta || [];
+    function zona(p){ return p < 0.3 ? 0 : Math.abs(p - g.medio) < 0.3 ? 1 : p > g.precio - 0.3 ? 2 : 3; }
+    function frase(p){ return FR[zona(p)]; }
+    function pinta(p){ var m = margen(p); inp.style.setProperty('--f', (p / g.precio).toFixed(4)); ep.textContent = fmt(p, 2); em.textContent = fmt(m, 1); c.classList.toggle('alto', m > g.mejor + 0.05);
+      if (al) { var z = zona(p), ta = AL[z] || ''; if (al._t !== ta) { al._t = ta; if (ta) al.textContent = ta; al.className = 'dalerta' + (ta ? ' ver ' + (z === 2 ? 'supera' : 'igual') : ''); } }
+      if (fr && FR.length) { var t = frase(p); if (fr._t !== t) { fr._t = t; clearTimeout(fr._h);
+        if (quieto) { fr.textContent = t; fr.style.opacity = 1; }
+        else { fr.style.opacity = 0; fr._h = setTimeout(function(){ fr.textContent = t; fr.style.opacity = 1; }, 180); } } }
+    }
     function llevar(hasta){
       cancelAnimationFrame(rf);
       var desde = +inp.value, t0 = null;
