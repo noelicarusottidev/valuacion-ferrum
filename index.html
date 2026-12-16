@@ -542,7 +542,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 .elado.cuatro .leyenda{margin:10px 0 16px}
 .elado.cuatro .esc-btn{padding:14px 24px}
 .efrase{margin:0;font-size:34px;line-height:1.25;font-weight:600;color:var(--marino);padding-left:24px;border-left:6px solid var(--naranja)}
-.efrase span{display:block;transition:opacity .2s}
+.efrase span{display:block;transition:opacity .2s;text-wrap:balance}
 .esc-btn span em{font-style:normal;font-size:26px;font-weight:500;color:var(--tinta2);margin-left:4px}
 /* Sensibilidad: un caso por botón */
 .sens{display:flex;align-items:flex-end;gap:64px;margin-top:auto}
@@ -1220,7 +1220,9 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   <header><span class="raya"></span><h2>El flujo es negativo en 2027 y 2028 y positivo desde 2029</h2>
     <p class="bajada">Flujo de fondos libre, en millones de $ de junio de 2026</p></header>
   <div class="cuerpo">
+    <p class="efrase a" style="--d:.6s"><span></span></p>
     <div class="escg" data-fijo="1" data-cfg='{"x":["2027","2028","2029","2030","2031"],"dec":0,"suf":"","esc":0.0195,"base":244,"alto":506,"ancho":190,"barra":122,"heroe":0,"ley":"en 2027","prob":["45%","30%","25%"],
+      "frase":["Los años positivos se apoyan en vender stock; en 2031, sin esa ayuda, el negocio deja solo 1.797 millones", "Pierde menos al principio porque el dólar mejora el precio, pero en 2031 deja casi lo mismo que el escenario 1", "El mercado crece más: en 2031 deja 5.102 millones, casi el triple que el escenario 1, y por eso vale más"],
       "s":[[-10617.6163491348,-5249.5423157934,1670.62889448004,7432.67426242674,1797.12147992529],
            [-8685.29790317851,-2841.79855438161,3528.34038806636,8381.0960845081,1799.26016153052],
            [-10477.0242600346,-4606.11969751785,3012.205909291,9636.18237800921,5101.73979299711]]}'></div>
@@ -1248,7 +1250,9 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   <header><span class="raya"></span><h2>El resultado antes de depreciaciones recién es positivo en 2030</h2>
     <p class="bajada">Resultado antes de depreciaciones sobre ventas</p></header>
   <div class="cuerpo">
+    <p class="efrase a" style="--d:.6s"><span></span></p>
     <div class="escg" data-fijo="1" data-cfg='{"x":["2026","2027","2028","2029","2030","2031"],"dec":1,"suf":"%","esc":12.5,"base":168,"alto":478,"ancho":172,"barra":108,"fval":36,"heroe":5,"real0":true,"ley":"de las ventas en 2031","prob":["45%","30%","25%"],
+      "frase":["Se vuelve positivo en 2030 por el recorte de costos fijos; en 2031 deja 6,7%, y reponer las plantas se lleva 5,6%", "Termina en 6,4%, el más bajo: vende menos unidades y los costos fijos pesan más", "Llega a 9,0% porque vende más con los mismos costos fijos, pero sigue lejos del 15,8% de 2024"],
       "s":[[-14.8554743770135,-16.3149927712514,-10.5643004906833,-4.06598494917244,1.68276387162468,6.72073889277436],
            [-14.8554743770135,-14.1401361631571,-8.57101171626807,-2.98345620394533,1.97977380193375,6.43437386389765],
            [-14.8554743770135,-16.0577166693722,-9.46948477934192,-2.41909868516168,3.64480488142095,8.97520941647865]]}'></div>
@@ -1321,7 +1325,9 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   <header><span class="raya"></span><h2>Ferrum necesita financiación adicional todos los años</h2>
     <p class="bajada">Delta financiación al cierre de cada ejercicio · <b style="color:var(--naranja);font-weight:700">la causa son los intereses, no el negocio</b></p></header>
   <div class="cuerpo">
+    <p class="efrase a" style="--d:.6s"><span></span></p>
     <div class="escg" data-fijo="1" data-cfg='{"x":["2027","2028","2029","2030","2031"],"dec":0,"suf":"","esc":0.006,"base":372,"alto":428,"margen":330,"ancho":150,"barra":132,"fval":28,"dentro":true,"heroe":4,"ley":"en 2031, en $ de junio de 2026","prob":["45%","30%","25%"],
+      "frase":["Llega casi al doble de la deuda de hoy: Ferrum depende de que los bancos le sigan prestando", "Tiene el mejor flujo, pero tasas más altas: termina apenas debajo del escenario 1", "Las tasas bajan más rápido: desde 2029 la deuda nueva se estabiliza, pero no baja"],
       "ref":{"v":30890.63,"t":"Deuda financiera de hoy,<br>con el plan de facilidades:","n":"30.891"},
       "s":[[23677.5276936114,42815.9915830043,52708.9633171281,53515.1672259141,59840.240689563],
            [22865.2866940171,40977.8544260161,49042.0399662189,49953.8851604759,57038.131321545],
@@ -1739,8 +1745,8 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
       mover(hero, v[g.heroe], g.dec, '', animar);
       if (fr) {
         clearTimeout(fr._t);
-        if (animar && !quieto) { fr.style.opacity = 0; fr._t = setTimeout(function(){ fr.textContent = g.frase[e]; fr.style.opacity = 1; }, 200); }
-        else { fr.textContent = g.frase[e]; fr.style.opacity = 1; }
+        if (animar && !quieto) { fr.style.opacity = 0; fr._t = setTimeout(function(){ fr.textContent = g.frase[cero ? e : e - 1]; fr.style.opacity = 1; }, 200); }
+        else { fr.textContent = g.frase[cero ? e : e - 1]; fr.style.opacity = 1; }
       }
     };
     c._entra = function(){
