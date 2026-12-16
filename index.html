@@ -634,6 +634,9 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 .efrase.angosta{max-width:1060px}
 .efrase.una{font-size:31px;margin-bottom:20px}
 .efrase.una span{white-space:nowrap}
+.f46 .cuerpo{padding-top:34px}
+.efrase.ifr46{opacity:0;transform:translateY(10px);transition:opacity .45s var(--suave),transform .45s var(--suave)}
+.efrase.ifr46.ver{opacity:1;transform:none}
 .dfrase{margin-top:8px;min-height:44px}
 .dn.dm{position:relative}
 .dalerta{position:absolute;left:0;top:-70px;margin:0;white-space:nowrap;display:flex;align-items:center;gap:12px;font-size:29px;line-height:1.2;font-weight:700;padding:8px 20px 8px 14px;border-radius:14px;border:3px solid transparent;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
@@ -1611,9 +1614,10 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   <header><span class="raya"></span><h2>¿Y si los supuestos fueran más favorables?</h2>
     <p class="bajada">$ por acción, según la cuenta</p></header>
   <div class="cuerpo">
+    <p class="efrase ifr46"><span>Cada punto de precio real mueve el valor cerca de $ 1,40 por acción</span></p>
     <div class="inter" data-sel="0" data-precio="16.1" data-v='[-3.66097093750244,2.32943267554702,-1.98318314835398,4.17408708157907,-2.93738947144065,4.95358560444488,-0.672147437930169,7.43870721743489]'>
       <div class="ilado a" data-interactivo>
-        <button type="button" class="int-btn"><i></i><span>Precio de venta de 2026<small>−4,4% → igual al de 2026 (1&nbsp;punto&nbsp;≈&nbsp;$&nbsp;1,40)</small></span></button>
+        <button type="button" class="int-btn"><i></i><span>Precio de venta de 2026<small>−4,4% → igual al de 2026</small></span></button>
         <button type="button" class="int-btn"><i></i><span>Ferrum sostiene su participación<small>Pierde 2,8% → la sostiene (plan&nbsp;de&nbsp;mejora)</small></span></button>
         <button type="button" class="int-btn"><i></i><span>Riesgo país de junio<small>911 → 426 puntos</small></span></button>
       </div>
@@ -1911,6 +1915,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
       hueco.style.left = ini + 'px'; hueco.style.width = Math.max(0, PX - ini) + 'px';
       falta.style.left = ((ini + PX) / 2) + 'px';
       mover(gap, P - x, 2, '', animar);
+      var fp = c.parentNode.querySelector('.ifr46'); if (fp) fp.classList.toggle('ver', !!(est & 1));
     }
     Array.prototype.forEach.call(bts, function(b, i){
       b.addEventListener('click', function(){ est ^= (1 << i); pinta(true); b.blur(); });
