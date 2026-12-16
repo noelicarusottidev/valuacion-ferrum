@@ -484,6 +484,11 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 .notas44 .p43 span{font-size:25px;margin-top:6px}
 .f45 .cuerpo{padding-top:28px}
 .efrase.nota45{font-size:30px;margin-top:22px}
+.esub{font-size:24px;font-weight:600;color:var(--naranja);margin:4px 0 10px}
+.nota24{font-size:25px;font-weight:600;color:var(--naranja);margin-top:6px}
+.cau-nota{display:block;font-size:23px;line-height:1.25;font-weight:500;color:var(--tinta2);margin-top:10px;max-width:400px}
+.int-btn small{white-space:normal}
+.defi dd small{display:block;font-size:27px;line-height:1.25;font-weight:500;color:var(--tinta2);margin-top:8px;letter-spacing:0}
 .p43f{align-self:center;font-style:normal;font-size:38px;font-weight:800;color:var(--naranja)}
 .p43.veredicto{flex:1.5;background:var(--naranja);border-top-color:var(--naranja);box-shadow:0 10px 26px rgba(203,90,41,.30)}
 .p43.veredicto b{color:#fff}
@@ -1478,6 +1483,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
       <div class="heroe" data-paso="2">
         <div class="num a"><span class="cuenta" data-hasta="24">24</span><span class="u pal">centavos</span></div>
         <p class="leyenda a" style="--d:.2s">vale hoy un peso de 2031, escenario 1</p>
+        <p class="nota24 a" style="--d:.35s">= 1 / 4,118: cinco años de WACC acumulados</p>
       </div>
       <div class="dato ke a"><span>El accionista pide, en dólares</span><b>18,7%</b>
         <div class="ke-tira"><i class="gx" style="flex:5.01;background:var(--marino);--d:.1s"></i><i class="gx" style="flex:4.62;background:var(--azul);--d:.25s"></i><i class="gx" style="flex:9.11;background:var(--naranja);--d:.4s"></i></div>
@@ -1502,6 +1508,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
     <p class="efrase a" style="--d:.6s"><span></span></p>
     <div class="escg" data-fijo="1" data-cfg='{"x":["Valor de la empresa","Deuda financiera neta"],"dec":0,"suf":"","esc":0.0172,"base":392,"alto":516,"ancho":400,"barra":210,"heroe":0,"cero":true,"gris":[1],"ley":"valor de la empresa",
       "bot":[["Ponderado",""],["Escenario 1 <em>· corriente</em>","45%"],["Escenario 2 <em>· impacto político negativo</em>","30%"],["Escenario 3 <em>· más estabilidad política</em>","25%"]],
+      "sub":["Flujos 2027-2031: −3.842 + valor residual: 4.507","Flujos 2027-2031: −6.225 + valor residual: 3.101","Flujos 2027-2031: −1.503 + valor residual: 1.872","Flujos 2027-2031: −2.360 + valor residual: 10.200"],
       "frase":["Todo el valor positivo viene de después de 2031, que es lo más incierto","El más probable: ni con el valor residual la empresa tiene valor positivo","Peor para la economía, pero el dólar sube más que la inflación y mejora el precio de Ferrum","El más favorable, y no llega a la mitad de la deuda"],
       "s":[[664.680356654957,18798.1],[-3124.17949977639,18798.1],[368.567717873667,18798.1],[7839.96326476894,18798.1]]}'></div>
   </div>
@@ -1571,7 +1578,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
         <p class="leyenda">Millones de $: valor de hoy de los flujos de 2027 a 2031</p></div>
       </div>
       <div class="cau a" data-paso="1">
-        <p class="causa"><b>2</b><span>En 2031 sobra un punto de margen</span></p>
+        <p class="causa"><b>2</b><span>En 2031 sobra un punto de margen<small class="cau-nota">De cada $ 100 que vende: 50 van a costos variables y 43 a fijos</small></span></p>
         <div class="ecu2">
           <div><div class="num">6,7<span class="u">%</span></div><p class="leyenda">Margen antes de depreciaciones</p></div>
           <span class="op">−</span>
@@ -1592,9 +1599,9 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   <div class="cuerpo">
     <div class="inter" data-sel="0" data-precio="16.1" data-v='[-3.66097093750244,2.32943267554702,-1.98318314835398,4.17408708157907,-2.93738947144065,4.95358560444488,-0.672147437930169,7.43870721743489]'>
       <div class="ilado a" data-interactivo>
-        <button type="button" class="int-btn"><i></i><span>Precio de venta de 2026<small>Sin la baja de 4,4%</small></span></button>
-        <button type="button" class="int-btn"><i></i><span>Ferrum sostiene su participación<small>Plan de mejora</small></span></button>
-        <button type="button" class="int-btn"><i></i><span>Riesgo país de junio<small>426 puntos en lugar de 911</small></span></button>
+        <button type="button" class="int-btn"><i></i><span>Precio de venta de 2026<small>−4,4% → igual al de 2026 (1 punto ≈ $ 1,40 por acción)</small></span></button>
+        <button type="button" class="int-btn"><i></i><span>Ferrum sostiene su participación<small>Pierde 2,8% → la sostiene (plan de mejora)</small></span></button>
+        <button type="button" class="int-btn"><i></i><span>Riesgo país de junio<small>911 → 426 puntos</small></span></button>
       </div>
       <div class="ires a" style="--d:.2s">
         <div class="num"><span class="u">$</span><span class="ival">−3,66</span></div>
@@ -1638,9 +1645,9 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   <header><span class="raya"></span><h2>En definitiva, Ferrum vale hoy menos que su precio de mercado</h2></header>
   <div class="cuerpo">
     <dl class="defi">
-      <div class="a"><dt>Hoy</dt><dd>Marca líder, pero sin generar fondos</dd></div>
-      <div class="a" data-paso="1"><dt>El desafío</dt><dd>Recuperar el precio y bajar costos fijos</dd></div>
-      <div class="a" data-paso="2"><dt>Por eso</dt><dd>Valor estimado menor que el precio</dd></div>
+      <div class="a"><dt>Hoy</dt><dd>Marca líder, pero sin generar fondos<small>Vende 1,50 millones de unidades y necesita 2,01 para cubrir sus costos fijos</small></dd></div>
+      <div class="a" data-paso="1"><dt>El desafío</dt><dd>Recuperar el precio y bajar costos fijos<small>El precio real cayó 32% desde 2022, y los costos fijos son el 63% de las ventas</small></dd></div>
+      <div class="a" data-paso="2"><dt>Por eso</dt><dd>Valor estimado menor que el precio<small>$ 0 a 7,44 contra $ 16,10: no comprar</small></dd></div>
     </dl>
   </div>
 </section>
@@ -1813,13 +1820,13 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
         + '<div class="ecat a" style="left:' + (m0 + i * an - 40) + 'px;width:' + (an + 80) + 'px;top:' + (pos ? base + 12 : base - 50) + 'px;--d:' + d + 's">' + x + '</div>';
     });
     h += '</div><div class="elado' + (bot.length > 3 ? ' cuatro' : '') + ' a" data-interactivo style="--d:.3s"><div class="num"><span class="ehero"></span>' + (g.suf ? '<span class="u">' + g.suf + '</span>' : '') + '</div>'
-      + '<p class="leyenda">' + g.ley + '</p>';
+      + '<p class="leyenda">' + g.ley + '</p>' + (g.sub ? '<p class="esub"></p>' : '');
     bot.forEach(function(b, k){
       var e = cero ? k : k + 1;
       h += '<button type="button" class="esc-btn" data-e="' + e + '">' + (g.sinmuestra ? '' : '<i style="background:' + col(e) + '"></i>') + '<span>' + b[0] + '</span><b>' + b[1] + '</b></button>';
     });
     c.innerHTML = h + '</div>';
-    var bars = c.querySelectorAll('.ebar'), vals = c.querySelectorAll('.eval'), cats = c.querySelectorAll('.ecat'), hero = c.querySelector('.ehero'), fr = g.frase ? c.parentNode.querySelector('.efrase span') : null;
+    var esub = c.querySelector('.esub'), bars = c.querySelectorAll('.ebar'), vals = c.querySelectorAll('.eval'), cats = c.querySelectorAll('.ecat'), hero = c.querySelector('.ehero'), fr = g.frase ? c.parentNode.querySelector('.efrase span') : null;
     c._min = cero ? 0 : 1; c._max = cero ? bot.length - 1 : bot.length;
     c._pinta = function(e, animar){
       var v = ser(e);
@@ -1834,6 +1841,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
         mover(vals[i], v[i], g.dec, g.suf, animar);
       }
       mover(hero, v[g.heroe], g.dec, '', animar);
+      if (esub) esub.textContent = g.sub[cero ? e : e - 1];
       if (fr) {
         clearTimeout(fr._t);
         if (animar && !quieto) { fr.style.opacity = 0; fr._t = setTimeout(function(){ fr.textContent = g.frase[cero ? e : e - 1]; fr.style.opacity = 1; }, 200); }
