@@ -581,6 +581,9 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 .dalerta.ver{opacity:1;transform:none;animation:latido 1.2s ease-in-out infinite}
 .dalerta.igual{color:var(--marino);border-color:var(--marino);background:#fff}
 .dalerta.supera{color:#fff;background:var(--naranja);border-color:var(--naranja);box-shadow:0 6px 18px rgba(203,90,41,.35)}
+.dn.dpr{position:relative}
+.dalerta.baja{color:var(--rojo);border-color:var(--rojo);background:#fff}
+.dalerta .flecha{width:32px;height:32px;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .dicono{position:absolute;left:530px;top:14px;width:124px;height:124px;opacity:0;transform:scale(.6);transition:opacity .25s,transform .25s}
 .dicono svg{display:block;width:100%;height:100%}
 .dicono .tri{fill:currentColor}
@@ -1555,10 +1558,10 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   <div class="cuerpo">
     <div class="desl" data-sel="0" data-cfg='{"precio":16.1,"medio":8.4,"mejor":24.8,"acc":4617.0483,"deuda":18798.1,"ano":1232.36,"pnc":1.82,"vp":-6225.41512029273,
       "factor":4.11822294072939,"wacc":0.242214723875139,"g":0.07,"imp":0.35,"ct":-3923.39277032876,"ventas":255774.664271119,
-      "frase":["Para que la acción valga más que cero hace falta un margen de 9,3%, y proyectamos 1,1%","Si Ferrum repitiera para siempre su mejor año, la acción valdría $ 8,40","El precio de mercado supone que Ferrum gane 39% de margen para siempre","Cuanto más alto el precio, más margen tendría que ganar Ferrum"],
-      "alerta":["","Igual al mejor año: 2022","Más que cualquier año reciente",""]}'>
+      "frase":["Para que la acción valga más que cero hace falta un margen de 9,3%, y proyectamos 1,1%","Si Ferrum repitiera para siempre su mejor año, la acción valdría $ 8,40","El mercado coincide en la dirección, pero el precio supone 39% de margen para siempre","Cuanto más alto el precio, más margen tendría que ganar Ferrum"],
+      "alerta":["","Igual al mejor año: 2022","Más que cualquier año reciente",""],"mercado":"Bajó 55% en un año"}'>
       <div class="dnums a">
-        <div class="dn"><div class="num"><span class="u0">$</span><span class="dprecio">16,10</span></div><p class="leyenda">Precio de la acción</p></div>
+        <div class="dn dpr"><p class="dalerta dpal"></p><div class="num"><span class="u0">$</span><span class="dprecio">16,10</span></div><p class="leyenda">Precio de la acción</p></div>
         <span class="op">→</span>
         <div class="dn dm"><p class="dalerta"></p><span class="dicono" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="tri" d="M12 2.2 1.2 21.3h21.6z"/><path class="ex" d="M12 9.2v5.6M12 17.6v.1"/></svg></span><div class="num"><span class="dmargen">39,0</span><span class="u">%</span></div><p class="leyenda">Margen necesario desde 2031</p></div>
         <div class="drefs"><p>Proyectado en 2031<b>1,1%</b></p><p>Mejor año: 2022<b>24,8%</b></p></div>
@@ -1571,40 +1574,6 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
       </div>
     </div>
     <p class="efrase dfrase a" data-paso="1"><span></span></p>
-  </div>
-</section>
-
-<section class="filmina" data-quien="Noelí Carusotti">
-  <header><span class="raya"></span><h2>El mercado coincide en la dirección, pero no en el nivel</h2></header>
-  <div class="cuerpo">
-    <div class="par2 merc">
-      <div class="heroe">
-        <div class="num a"><span class="cuenta" data-hasta="-54.9" data-dec="1">−54,9</span><span class="u">%</span></div>
-        <p class="leyenda a" style="--d:.2s">el precio en un año</p>
-      </div>
-      <div class="comp c4">
-        <div class="cfila a" style="--c:var(--azul)">
-          <div class="cab"><span><i></i>10/12/2025</span><b>$ 35,70</b></div>
-          <i class="bar gx" style="width:100%;--d:.1s"></i>
-        </div>
-        <div class="cfila a" style="--c:var(--naranja);--d:.3s">
-          <div class="cab"><span><i></i>09/12/2026</span><b>$ 16,10</b></div>
-          <i class="bar gx" style="width:45.1%;--d:.4s"></i>
-        </div>
-        <div class="cfila a" data-paso="1" style="--c:var(--marino)">
-          <div class="cab"><span><i></i>Valor estimado</span><b>$ 0 a 7,44</b></div>
-          <i class="bar gx" style="width:20.8%;--d:.1s"></i>
-        </div>
-      </div>
-    </div>
-    <div class="nocoin" data-paso="2">
-      <p class="leyenda a">Poca liquidez: el precio puede apartarse del valor</p>
-      <dl class="datos chico">
-        <div class="a" style="--d:.15s"><dt>Acciones negociadas en un año</dt><dd>2,25%</dd></div>
-        <div class="a" style="--d:.3s"><dt>Capital flotante</dt><dd>11%</dd></div>
-        <div class="a" style="--d:.45s"><dt>Analistas</dt><dd>Sin informes publicados</dd></div>
-      </dl>
-    </div>
   </div>
 </section>
 
@@ -1882,11 +1851,12 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
       return (flujo + g.ct * g.g) / ((1 + g.g) * (1 - g.imp)) / g.ventas * 100;
     }
     var fr = c.parentNode.querySelector('.dfrase span'), FR = g.frase || [];
-    var al = c.querySelector('.dalerta'), ic = c.querySelector('.dicono'), AL = g.alerta || [];
+    var al = c.querySelector('.dm .dalerta'), ic = c.querySelector('.dicono'), pa = c.querySelector('.dpal'), AL = g.alerta || [];
     function zona(p){ return p < 0.3 ? 0 : Math.abs(p - g.medio) < 0.3 ? 1 : p > g.precio - 0.3 ? 2 : 3; }
     function frase(p){ return FR[zona(p)]; }
     function pinta(p){ var m = margen(p); inp.style.setProperty('--f', (p / g.precio).toFixed(4)); ep.textContent = fmt(p, 2); em.textContent = fmt(m, 1); c.classList.toggle('alto', m > g.mejor + 0.05);
-      if (al) { var z = zona(p), ta = AL[z] || '', cl = ta ? ' ver ' + (z === 2 ? 'supera' : 'igual') : ''; if (al._t !== ta) { al._t = ta; if (ta) al.textContent = ta; al.className = 'dalerta' + cl; if (ic) ic.className = 'dicono' + cl; } }
+      if (al) { var z = zona(p), ta = AL[z] || '', cl = ta ? ' ver ' + (z === 2 ? 'supera' : 'igual') : ''; if (al._t !== ta) { al._t = ta; if (ta) al.textContent = ta; al.className = 'dalerta' + cl; if (ic) ic.className = 'dicono' + cl;
+        if (pa) { if (z === 2) pa.innerHTML = '<svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg><span>' + g.mercado + '</span>'; pa.className = 'dalerta dpal' + (z === 2 ? ' ver baja' : ''); } } }
       if (fr && FR.length) { var t = frase(p); if (fr._t !== t) { fr._t = t; clearTimeout(fr._h);
         if (quieto) { fr.textContent = t; fr.style.opacity = 1; }
         else { fr.style.opacity = 0; fr._h = setTimeout(function(){ fr.textContent = t; fr.style.opacity = 1; }, 180); } } }
