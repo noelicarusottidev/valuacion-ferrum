@@ -469,6 +469,18 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 .prop.tres .etq b{font-size:60px}
 /* Valor contra precio */
 .duo{display:flex;gap:90px}
+.pasos43{display:flex;align-items:stretch;gap:10px;margin-top:34px}
+.p43{flex:1;min-width:0;background:#fff;border-radius:18px;padding:14px 18px 18px;box-shadow:0 8px 22px rgba(10,42,94,.10);border-top:7px solid var(--marino)}
+.p43 b{display:block;font-size:42px;line-height:1.1;font-weight:800;color:var(--marino);white-space:nowrap;letter-spacing:-.01em}
+.p43 span{display:block;margin-top:8px;font-size:23px;line-height:1.22;font-weight:500;color:var(--tinta2)}
+.p43.neg{border-top-color:var(--rojo)}
+.p43.neg b{color:var(--rojo)}
+.p43.az{border-top-color:var(--azul)}
+.p43.az b{color:var(--azul)}
+.p43f{align-self:center;font-style:normal;font-size:38px;font-weight:800;color:var(--naranja)}
+.p43.veredicto{flex:1.5;background:var(--naranja);border-top-color:var(--naranja);box-shadow:0 10px 26px rgba(203,90,41,.30)}
+.p43.veredicto b{color:#fff}
+.p43.veredicto span{color:#fff;opacity:.95}
 .duo > div{flex:1;border-top:10px solid var(--c);padding-top:26px}
 .duo p{font-size:36px;font-weight:500;color:var(--tinta2)}
 .duo .num{margin-top:22px}
@@ -1495,11 +1507,21 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
     <div class="duo">
       <div class="a" style="--c:var(--marino)"><p>Valor estimado</p>
         <div class="num"><span class="mon">$</span>0<span class="hasta">a</span>7,44</div>
-        <p class="sub">Proyección: la cuenta da −3,66</p></div>
+        <div class="pasos43">
+          <div class="p43 neg a" style="--d:.5s"><b>−3,66</b><span>la cuenta, restando la deuda</span></div>
+          <i class="p43f a" style="--d:.7s">→</i>
+          <div class="p43 a" style="--d:.85s"><b>$ 0</b><span>el accionista no responde por las deudas</span></div>
+          <i class="p43f a" style="--d:1.05s">→</i>
+          <div class="p43 az a" style="--d:1.2s"><b>$ 7,44</b><span>con los supuestos más favorables</span></div>
+        </div></div>
       <div class="a" data-paso="1" style="--c:var(--naranja)"><p>Precio de mercado al 09/12/2026</p>
-        <div class="num"><span class="mon">$</span><span class="cuenta" data-hasta="16.1" data-dec="2">16,10</span></div></div>
+        <div class="num"><span class="mon">$</span><span class="cuenta" data-hasta="16.1" data-dec="2">16,10</span></div>
+        <div class="pasos43">
+          <div class="p43 az a" style="--d:.5s"><b>46%</b><span>el mejor caso ($ 7,44) sobre la cotización</span></div>
+          <i class="p43f a" style="--d:.7s">→</i>
+          <div class="p43 veredicto a" data-paso="2"><b>No comprar</b><span>valor menor que el precio: criterio de la guía</span></div>
+        </div></div>
     </div>
-    <p class="frase a" data-paso="2">Con el criterio de la guía: no comprar</p>
   </div>
 </section>
 
