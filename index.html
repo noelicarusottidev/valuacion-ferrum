@@ -637,6 +637,10 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 .f46 .cuerpo{padding-top:34px}
 .efrase.ifr46{opacity:0;transform:translateY(10px);transition:opacity .45s var(--suave),transform .45s var(--suave)}
 .efrase.ifr46.ver{opacity:1;transform:none}
+.f46 .ires{position:relative}
+.ipq{position:absolute;right:-50px;top:-26px;width:370px;padding:18px 22px;border-radius:16px;background:var(--blanco);border:3px solid var(--naranja);box-shadow:0 10px 26px rgba(10,42,94,.12);font-size:26px;line-height:1.3;font-weight:500;color:var(--tinta2);opacity:0;transform:translateY(10px);transition:opacity .45s var(--suave),transform .45s var(--suave);pointer-events:none}
+.ipq b{display:block;font-size:29px;font-weight:800;color:var(--naranja);margin-bottom:6px}
+.inter.precio .ipq{opacity:1;transform:none}
 .dfrase{margin-top:8px;min-height:44px}
 .dn.dm{position:relative}
 .dalerta{position:absolute;left:0;top:-70px;margin:0;white-space:nowrap;display:flex;align-items:center;gap:12px;font-size:29px;line-height:1.2;font-weight:700;padding:8px 20px 8px 14px;border-radius:14px;border:3px solid transparent;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
@@ -1622,6 +1626,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
         <button type="button" class="int-btn"><i></i><span>Riesgo país de junio<small>911 → 426 puntos</small></span></button>
       </div>
       <div class="ires a" style="--d:.2s">
+        <div class="ipq"><b>¿Por qué tanto?</b>Con los mismos costos, lo que entra de más es casi todo ganancia</div>
         <div class="num"><span class="u">$</span><span class="ival">−3,66</span></div>
         <p class="leyenda">Valor por acción</p>
         <div class="iesc"><span class="ieje"></span><i class="ihueco"></i><i class="ibar"></i><span class="icero"></span><span class="ict">0</span>
@@ -1915,7 +1920,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
       hueco.style.left = ini + 'px'; hueco.style.width = Math.max(0, PX - ini) + 'px';
       falta.style.left = ((ini + PX) / 2) + 'px';
       mover(gap, P - x, 2, '', animar);
-      var fp = c.parentNode.querySelector('.ifr46'); if (fp) fp.classList.toggle('ver', !!(est & 1));
+      var fp = c.parentNode.querySelector('.ifr46'); if (fp) fp.classList.toggle('ver', !!(est & 1)); c.classList.toggle('precio', !!(est & 1));
     }
     Array.prototype.forEach.call(bts, function(b, i){
       b.addEventListener('click', function(){ est ^= (1 << i); pinta(true); b.blur(); });
