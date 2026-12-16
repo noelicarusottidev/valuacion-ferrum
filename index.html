@@ -663,7 +663,13 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 .f46 .ires{position:relative}
 .ipq{position:absolute;right:-50px;top:-26px;width:370px;padding:18px 22px;border-radius:16px;background:var(--blanco);border:3px solid var(--naranja);box-shadow:0 10px 26px rgba(10,42,94,.12);font-size:26px;line-height:1.3;font-weight:500;color:var(--tinta2);opacity:0;transform:translateY(10px);transition:opacity .45s var(--suave),transform .45s var(--suave);pointer-events:none}
 .ipq b{display:block;font-size:29px;font-weight:800;color:var(--naranja);margin-bottom:6px}
-.inter.precio .ipq{opacity:1;transform:none}
+.inter.tj .ipq{opacity:1;transform:none}
+.ipq span{display:block}
+.inter.fin .ipq{border-color:var(--rojo)}
+.inter.fin .ipq b{color:var(--rojo)}
+.f46 .ires .num{font-size:164px}
+.f46 .iesc .iprt{font-size:32px}
+.f46 .iesc .iprt b{font-size:62px}
 .dfrase{margin-top:8px;min-height:44px}
 .dn.dm{position:relative}
 .dalerta{position:absolute;left:0;top:-70px;margin:0;white-space:nowrap;display:flex;align-items:center;gap:12px;font-size:29px;line-height:1.2;font-weight:700;padding:8px 20px 8px 14px;border-radius:14px;border:3px solid transparent;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
@@ -1647,15 +1653,15 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   <header><span class="raya"></span><h2>¿Y si los supuestos fueran más favorables?</h2>
     <p class="bajada">$ por acción, según la cuenta</p></header>
   <div class="cuerpo">
-    <p class="efrase ifr46"><span>Cada punto de precio real mueve el valor cerca de $ 1,40 por acción</span></p>
-    <div class="inter" data-sel="0" data-precio="16.1" data-v='[-3.66097093750244,2.32943267554702,-1.98318314835398,4.17408708157907,-2.93738947144065,4.95358560444488,-0.672147437930169,7.43870721743489]'>
+    <p class="efrase ifr46"><span></span></p>
+    <div class="inter" data-sel="0" data-precio="16.1" data-fr='["Cada punto de precio real mueve el valor cerca de $ 1,40 por acción", "Por sí solo, sostener la participación suma cerca de $ 1,70 por acción", "Por sí solo, el riesgo país de junio sube el valor menos de $ 1 por acción", "Aun con los tres supuestos a favor, el valor no llega al precio de mercado"]' data-tj='[["¿Por qué tanto?", "Con los mismos costos, lo que entra de más es casi todo ganancia"], ["Plan de mejora", "Lanzar productos de diseño para no perder el 2,8% del mercado"], ["¿Por qué tan poco?", "Lo que se descuenta es chico: en 2031 sobra 1,1% de margen"], ["¿Alcanza?", "No: $ 7,44 es el 46% del precio de mercado"]]' data-v='[-3.66097093750244,2.32943267554702,-1.98318314835398,4.17408708157907,-2.93738947144065,4.95358560444488,-0.672147437930169,7.43870721743489]'>
       <div class="ilado a" data-interactivo>
         <button type="button" class="int-btn"><i></i><span>Precio de venta de 2026<small>−4,4% → igual al de 2026</small></span></button>
         <button type="button" class="int-btn"><i></i><span>Ferrum sostiene su participación<small>Pierde 2,8% → la sostiene (plan&nbsp;de&nbsp;mejora)</small></span></button>
         <button type="button" class="int-btn"><i></i><span>Riesgo país de junio<small>911 → 426 puntos</small></span></button>
       </div>
       <div class="ires a" style="--d:.2s">
-        <div class="ipq"><b>¿Por qué tanto?</b>Con los mismos costos, lo que entra de más es casi todo ganancia</div>
+        <div class="ipq"><b></b><span></span></div>
         <div class="num"><span class="u">$</span><span class="ival">−3,66</span></div>
         <p class="leyenda">Valor por acción</p>
         <div class="iesc"><span class="ieje"></span><i class="ihueco"></i><i class="ibar"></i><span class="icero"></span><span class="ict">0</span>
@@ -1949,14 +1955,24 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
       hueco.style.left = ini + 'px'; hueco.style.width = Math.max(0, PX - ini) + 'px';
       falta.style.left = ((ini + PX) / 2) + 'px';
       mover(gap, P - x, 2, '', animar);
-      var fp = c.parentNode.querySelector('.ifr46'); if (fp) fp.classList.toggle('ver', !!(est & 1)); c.classList.toggle('precio', !!(est & 1));
+      var fp = c.parentNode.querySelector('.ifr46'), pq = c.querySelector('.ipq');
+      var k = est === 7 ? 3 : ult, hay = est !== 0 && k >= 0;
+      if (fp && FR) { fp.classList.toggle('ver', hay); if (hay) fp.querySelector('span').textContent = FR[k]; }
+      if (pq && TJ) { c.classList.toggle('tj', hay); c.classList.toggle('fin', est === 7); if (hay) { pq.querySelector('b').textContent = TJ[k][0]; pq.querySelector('span').textContent = TJ[k][1]; } }
+    }
+    var FR = c.getAttribute('data-fr') ? JSON.parse(c.getAttribute('data-fr')) : null, TJ = c.getAttribute('data-tj') ? JSON.parse(c.getAttribute('data-tj')) : null, ult = -1;
+    function cambia(i){
+      est ^= (1 << i);
+      if (est & (1 << i)) ult = i;
+      else if (ult === i) { ult = -1; for (var j = 0; j < bts.length; j++) if (est & (1 << j)) { ult = j; break; } }
+      pinta(true);
     }
     Array.prototype.forEach.call(bts, function(b, i){
-      b.addEventListener('click', function(){ est ^= (1 << i); pinta(true); b.blur(); });
+      b.addEventListener('click', function(){ cambia(i); b.blur(); });
     });
     c._max = -1;
-    c._tecla = function(k){ if (k === 0) est = 0; else if (k <= bts.length) est ^= (1 << (k - 1)); else return; pinta(true); };
-    c._entra = function(){ est = 0; val._v = null; gap._v = null; pinta(false); };
+    c._tecla = function(k){ if (k === 0) { est = 0; ult = -1; pinta(true); } else if (k <= bts.length) cambia(k - 1); };
+    c._entra = function(){ est = 0; ult = -1; val._v = null; gap._v = null; pinta(false); };
     pinta(false);
   });
 
