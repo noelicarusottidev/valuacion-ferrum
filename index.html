@@ -548,16 +548,19 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 .efrase.angosta{max-width:1060px}
 .dfrase{margin-top:8px;min-height:44px}
 .dn.dm{position:relative}
-.dalerta{position:absolute;left:0;top:-76px;margin:0;white-space:nowrap;display:flex;align-items:center;gap:12px;font-size:29px;line-height:1.2;font-weight:700;padding:8px 20px 8px 14px;border-radius:14px;border:3px solid transparent;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
-.dalerta.ver{opacity:1;transform:none;animation:latido .7s ease .1s 2}
-.dalerta .ico{width:38px;height:38px;flex:none}
-.dalerta .tri{fill:currentColor}
-.dalerta .ex{fill:none;stroke-width:2.6;stroke-linecap:round}
+.dalerta{position:absolute;left:0;top:-70px;margin:0;white-space:nowrap;display:flex;align-items:center;gap:12px;font-size:29px;line-height:1.2;font-weight:700;padding:8px 20px 8px 14px;border-radius:14px;border:3px solid transparent;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.dalerta.ver{opacity:1;transform:none;animation:latido 1.2s ease-in-out infinite}
 .dalerta.igual{color:var(--marino);border-color:var(--marino);background:#fff}
-.dalerta.igual .ex{stroke:#fff}
 .dalerta.supera{color:#fff;background:var(--naranja);border-color:var(--naranja);box-shadow:0 6px 18px rgba(203,90,41,.35)}
-.dalerta.supera .ex{stroke:var(--naranja)}
-@keyframes latido{0%,100%{transform:scale(1)}45%{transform:scale(1.08)}}
+.dicono{position:absolute;left:530px;top:14px;width:124px;height:124px;opacity:0;transform:scale(.6);transition:opacity .25s,transform .25s}
+.dicono svg{display:block;width:100%;height:100%}
+.dicono .tri{fill:currentColor}
+.dicono .ex{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.dicono.ver{opacity:1;transform:none;animation:latido2 1.2s ease-in-out infinite}
+.dicono.igual{color:var(--marino)}
+.dicono.supera{color:var(--naranja)}
+@keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes latido2{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
 .esc-btn span em{font-style:normal;font-size:26px;font-weight:500;color:var(--tinta2);margin-left:4px}
 /* Sensibilidad: un caso por botón */
 .sens{display:flex;align-items:flex-end;gap:64px;margin-top:auto}
@@ -1517,7 +1520,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
       <div class="dnums a">
         <div class="dn"><div class="num"><span class="u0">$</span><span class="dprecio">16,10</span></div><p class="leyenda">Precio de la acción</p></div>
         <span class="op">→</span>
-        <div class="dn dm"><p class="dalerta"></p><div class="num"><span class="dmargen">39,0</span><span class="u">%</span></div><p class="leyenda">Margen necesario desde 2031</p></div>
+        <div class="dn dm"><p class="dalerta"></p><span class="dicono" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="tri" d="M12 2.2 1.2 21.3h21.6z"/><path class="ex" d="M12 9.2v5.6M12 17.6v.1"/></svg></span><div class="num"><span class="dmargen">39,0</span><span class="u">%</span></div><p class="leyenda">Margen necesario desde 2031</p></div>
         <div class="drefs"><p>Proyectado en 2031<b>1,1%</b></p><p>Mejor año: 2022<b>24,8%</b></p></div>
       </div>
       <div class="dpista a" data-interactivo style="--d:.3s">
@@ -1839,11 +1842,11 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
       return (flujo + g.ct * g.g) / ((1 + g.g) * (1 - g.imp)) / g.ventas * 100;
     }
     var fr = c.parentNode.querySelector('.dfrase span'), FR = g.frase || [];
-    var al = c.querySelector('.dalerta'), AL = g.alerta || [];
+    var al = c.querySelector('.dalerta'), ic = c.querySelector('.dicono'), AL = g.alerta || [];
     function zona(p){ return p < 0.3 ? 0 : Math.abs(p - g.medio) < 0.3 ? 1 : p > g.precio - 0.3 ? 2 : 3; }
     function frase(p){ return FR[zona(p)]; }
     function pinta(p){ var m = margen(p); inp.style.setProperty('--f', (p / g.precio).toFixed(4)); ep.textContent = fmt(p, 2); em.textContent = fmt(m, 1); c.classList.toggle('alto', m > g.mejor + 0.05);
-      if (al) { var z = zona(p), ta = AL[z] || ''; if (al._t !== ta) { al._t = ta; if (ta) al.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="tri" d="M12 2.2 1.2 21.3h21.6z"/><path class="ex" d="M12 9.2v5.6M12 17.6v.1"/></svg><span>' + ta + '</span>'; al.className = 'dalerta' + (ta ? ' ver ' + (z === 2 ? 'supera' : 'igual') : ''); } }
+      if (al) { var z = zona(p), ta = AL[z] || '', cl = ta ? ' ver ' + (z === 2 ? 'supera' : 'igual') : ''; if (al._t !== ta) { al._t = ta; if (ta) al.textContent = ta; al.className = 'dalerta' + cl; if (ic) ic.className = 'dicono' + cl; } }
       if (fr && FR.length) { var t = frase(p); if (fr._t !== t) { fr._t = t; clearTimeout(fr._h);
         if (quieto) { fr.textContent = t; fr.style.opacity = 1; }
         else { fr.style.opacity = 0; fr._h = setTimeout(function(){ fr.textContent = t; fr.style.opacity = 1; }, 180); } } }
