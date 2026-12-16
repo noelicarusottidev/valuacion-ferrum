@@ -313,9 +313,9 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 .dv.enflujo{position:relative;left:auto;flex:none}
 .dv .dbase{position:absolute;left:0;right:0;height:3px;border-radius:2px;background:var(--marino)}
 .dv .dbar{--c:var(--marino);position:absolute;display:block;border-radius:16px 16px 3px 3px;box-shadow:0 10px 22px rgba(10,42,94,.16);
-  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 80%,#fff) 0%,var(--c) 50%,color-mix(in srgb,var(--c) 85%,#000) 100%)}
+  background:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,0) 50%,rgba(0,0,0,.14) 100%),var(--c)}
 .dv .dbar.neg{--c:var(--rojo);border-radius:3px 3px 16px 16px;box-shadow:0 10px 22px rgba(179,64,58,.18);
-  background:linear-gradient(0deg,color-mix(in srgb,var(--c) 86%,#fff) 0%,var(--c) 50%,color-mix(in srgb,var(--c) 88%,#000) 100%)}
+  background:linear-gradient(0deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 50%,rgba(0,0,0,.14) 100%),var(--c)}
 .tarj{position:absolute;background:#fff;border:3px solid var(--linea);border-radius:18px;padding:16px 24px 18px;box-shadow:0 10px 26px rgba(10,42,94,.10);font-size:27px;line-height:1.3;font-weight:500;color:var(--tinta2)}
 .tarj b{display:block;font-size:31px;line-height:1.2;font-weight:800;color:var(--marino);margin-bottom:6px}
 .tarj b.nar{color:var(--naranja)}
@@ -420,14 +420,14 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 .eplot{position:relative;flex:none}
 .eplot .ebase{position:absolute;left:-20px;right:-20px;height:3px;border-radius:2px;background:var(--marino)}
 .eplot .ebar{position:absolute;display:block;border-radius:16px 16px 3px 3px;box-shadow:0 10px 22px rgba(10,42,94,.16);
-  background:linear-gradient(180deg,color-mix(in srgb,var(--ce) 80%,#fff) 0%,var(--ce) 50%,color-mix(in srgb,var(--ce) 85%,#000) 100%);
+  background:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,0) 50%,rgba(0,0,0,.14) 100%),var(--ce);
   transition:transform .7s var(--suave) var(--d,0s),height .5s var(--suave),top .5s var(--suave)}
 .eplot .ebar.neg{border-radius:3px 3px 16px 16px;transform-origin:center top;
-  background:linear-gradient(0deg,color-mix(in srgb,var(--ce) 80%,#fff) 0%,var(--ce) 50%,color-mix(in srgb,var(--ce) 85%,#000) 100%)}
+  background:linear-gradient(0deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 50%,rgba(0,0,0,.14) 100%),var(--ce)}
 .f42 .elado.cuatro .num{font-size:124px}
 .f42 .elado.cuatro{padding-top:20px}
 .f42 .elado.cuatro .leyenda{margin:4px 0 16px}
-.eplot .ebar.real{--ce:#98A3B7;box-shadow:0 10px 22px rgba(60,72,96,.16)}
+.eplot .ebar.real{--ce:#93A0B8;background:linear-gradient(180deg,#C3CBD9 0%,#9AA6BC 45%,#6F7C95 100%);box-shadow:0 10px 22px rgba(60,72,96,.16)}
 .eplot .eval,.eplot .ecat{position:absolute;text-align:center;white-space:nowrap}
 .eplot .eval{font-size:40px;line-height:44px;font-weight:700;
   transition:opacity .5s var(--suave) var(--d,0s),transform .5s var(--suave) var(--d,0s),top .5s var(--suave)}
@@ -521,6 +521,8 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 .p43.az b{color:var(--azul)}
 .f44 .cuerpo.areas{align-items:flex-start;padding-top:34px}
 .notas44{position:absolute;left:120px;bottom:108px;width:1130px;gap:22px}
+.pasos43 .p43 b{font-size:50px}
+.pasos43 .p43 span{font-size:28px;line-height:1.2}
 .notas44 .p43{padding:12px 20px 16px}
 .notas44 .p43 b{font-size:40px}
 .notas44 .p43 span{font-size:25px;margin-top:6px}
@@ -1553,7 +1555,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
     </div>
     <div class="grafico" data-paso="1">
       <p class="gtit a" style="--d:.1s">WACC en pesos, escenario 1</p>
-      <p class="gsub a" style="--d:.15s">Ke en pesos, ponderado con la deuda (86% y 14%)</p>
+      <p class="gsub a" style="--d:.15s">86% Ke en pesos + 14% costo de la deuda</p>
       <div class="barras b41" style="--ancho:104px;--sep:34px" data-alto="290" data-dec="1" data-suf="%"
            data-serie='[["2027",42.6891472461048],["2028",38.4725190796785],["2029",30.3407925431424],["2030",26.8245075306952],["2031",26.0874251744309]]'></div>
       <p class="gnota a" style="--d:1s"><span class="galerta"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tri" d="M12 2.2 1.2 21.3h21.6z"/><path class="ex" d="M12 9.2v5.6M12 17.6v.1"/></svg><b>No es que Ferrum sea menos riesgosa</b></span>Baja solo porque se prevé menos inflación</p>
@@ -1592,7 +1594,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
       <div class="a" data-paso="1" style="--c:var(--naranja)"><p>Precio de mercado al 09/12/2026</p>
         <div class="num"><span class="mon">$</span><span class="cuenta" data-hasta="16.1" data-dec="2">16,10</span></div>
         <div class="pasos43">
-          <div class="p43 az a" style="--d:.5s"><b>46%</b><span>el mejor caso ($ 7,44) sobre la cotización</span></div>
+          <div class="p43 az a" style="--d:.5s"><b>46%</b><span>el mejor caso ($&nbsp;7,44) sobre la cotización</span></div>
           <i class="p43f a" style="--d:.7s">→</i>
           <div class="p43 veredicto a" data-paso="2"><b>No comprar</b><span>valor menor que el precio: criterio de la guía</span></div>
         </div></div>
