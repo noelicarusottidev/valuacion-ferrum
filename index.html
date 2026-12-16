@@ -541,6 +541,9 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
 .elado.cuatro .num{font-size:140px}
 .elado.cuatro .leyenda{margin:10px 0 16px}
 .elado.cuatro .esc-btn{padding:14px 24px}
+.efrase{margin:0;font-size:34px;line-height:1.25;font-weight:600;color:var(--marino);padding-left:24px;border-left:6px solid var(--naranja)}
+.efrase span{display:block;transition:opacity .2s}
+.esc-btn span em{font-style:normal;font-size:26px;font-weight:500;color:var(--tinta2);margin-left:4px}
 /* Sensibilidad: un caso por botón */
 .sens{display:flex;align-items:flex-end;gap:64px;margin-top:auto}
 .sens .sb{position:absolute;display:block;border-radius:8px 8px 0 0;background:var(--marino);transition:transform .7s var(--suave) var(--d,0s),opacity .3s}
@@ -1382,8 +1385,10 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
   <header><span class="raya"></span><h2>El negocio vale menos que lo que debe</h2>
     <p class="bajada">Millones de $. La deuda incluye el plan de facilidades</p></header>
   <div class="cuerpo">
+    <p class="efrase a" style="--d:.6s"><span></span></p>
     <div class="escg" data-fijo="1" data-cfg='{"x":["Valor de la empresa","Deuda financiera neta"],"dec":0,"suf":"","esc":0.0172,"base":392,"alto":516,"ancho":400,"barra":210,"heroe":0,"cero":true,"gris":[1],"ley":"valor de la empresa",
-      "bot":[["Ponderado",""],["Escenario 1","45%"],["Escenario 2","30%"],["Escenario 3","25%"]],
+      "bot":[["Ponderado",""],["Escenario 1 <em>· corriente</em>","45%"],["Escenario 2 <em>· impacto político negativo</em>","30%"],["Escenario 3 <em>· más estabilidad política</em>","25%"]],
+      "frase":["Todo el valor positivo viene de después de 2031, que es lo más incierto","El más probable: ni con el valor residual la empresa tiene valor positivo","Peor para la economía, pero el dólar sube más que la inflación y mejora el precio de Ferrum","El más favorable, y no llega a la mitad de la deuda"],
       "s":[[664.680356654957,18798.1],[-3124.17949977639,18798.1],[368.567717873667,18798.1],[7839.96326476894,18798.1]]}'></div>
   </div>
 </section>
@@ -1717,7 +1722,7 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
       h += '<button type="button" class="esc-btn" data-e="' + e + '">' + (g.sinmuestra ? '' : '<i style="background:' + col(e) + '"></i>') + '<span>' + b[0] + '</span><b>' + b[1] + '</b></button>';
     });
     c.innerHTML = h + '</div>';
-    var bars = c.querySelectorAll('.ebar'), vals = c.querySelectorAll('.eval'), cats = c.querySelectorAll('.ecat'), hero = c.querySelector('.ehero');
+    var bars = c.querySelectorAll('.ebar'), vals = c.querySelectorAll('.eval'), cats = c.querySelectorAll('.ecat'), hero = c.querySelector('.ehero'), fr = g.frase ? c.parentNode.querySelector('.efrase span') : null;
     c._min = cero ? 0 : 1; c._max = cero ? bot.length - 1 : bot.length;
     c._pinta = function(e, animar){
       var v = ser(e);
@@ -1732,6 +1737,11 @@ h2{font-size:66px;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wr
         mover(vals[i], v[i], g.dec, g.suf, animar);
       }
       mover(hero, v[g.heroe], g.dec, '', animar);
+      if (fr) {
+        clearTimeout(fr._t);
+        if (animar && !quieto) { fr.style.opacity = 0; fr._t = setTimeout(function(){ fr.textContent = g.frase[e]; fr.style.opacity = 1; }, 200); }
+        else { fr.textContent = g.frase[e]; fr.style.opacity = 1; }
+      }
     };
     c._entra = function(){
       c._pinta(c._min, false);
